@@ -287,6 +287,7 @@ Sovelluksessa on nyt yksi työkalu, eikä välilehtipalkkia ole. Rakenne on kuit
 - Jokaiselle uudelle geometriaominaisuudelle lisätään vähintään vesitiiviystesti.
 - Ennen kuin merkitset tehtävän valmiiksi, aja `npm run test` ja `npm run lint`.
 - Tee commitit pieninä ja selkeillä viesteillä, yksi ominaisuus kerrallaan.
+- **Julkaisu:** push `main`-haaraan julkaisee sivuston osoitteeseen https://bamboox.wilska.fi (Vercel-projekti `bamboox` on kytketty GitHub-repoon `JoonasFI/bamboox`).
 - **Muutosloki:** jokainen käyttäjälle näkyvä muutos kirjataan tiedostoon `CHANGELOG.md` (englanniksi, uusin ensin, otsikot Added / Changed / Fixed) samassa muutoksessa. Julkaisun yhteydessä versio nostetaan (`package.json`; näkyy Tietoja-ikkunassa) ja lokiin tulee uusi otsikko päivämäärineen.
 - **README** on kahdella kielellä: `README.md` (englanti) ja `README.fi.md` (suomi). Pidä ne samansisältöisinä. Kuvakaappaukset ovat `docs/screenshot.png` (englanti) ja `docs/screenshot.fi.png` (suomi), 1440 × 900, ilman vinkkikorttia.
 - Palaute tulee GitHubin issueihin (`ABOUT.feedbackUrl`, linkki Tietoja-ikkunassa ja READMEssa).
