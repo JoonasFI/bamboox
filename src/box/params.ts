@@ -160,7 +160,7 @@ export const BOX_SPEC: { [K in BoxKey]: SpecFor<BoxParams[K]> } = {
   seamGap: num('walls', 0.5, 0.1, 1.5, 0.1),
 
   clearance: num('snap', 0.25, 0, 0.6, 0.05),
-  snapDepth: num('snap', 0.5, 0.2, 1, 0.05),
+  snapDepth: num('snap', 0.45, 0.2, 1, 0.05),
 
   dividers: { kind: 'boolean', group: 'dividers', default: false },
   dividerFixed: { kind: 'boolean', group: 'dividers', default: false },
