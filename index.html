@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fi" class="booting">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bamb∞x – snap-fit boxes for 3D printing</title>
+    <meta
+      name="description"
+      content="Design a snap-fit box in your browser: set the size, add dividers, and export a ready-to-print 3MF for Bambu Studio or an STL for any printer. Free and open source."
+    />
+    <meta name="theme-color" content="#16171a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://bamboox.wilska.fi/" />
+    <!-- Shown when a link to the site is shared. The picture is made from scripts/og.html. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bamb∞x" />
+    <meta property="og:url" content="https://bamboox.wilska.fi/" />
+    <meta property="og:title" content="Bamb∞x – snap-fit boxes for 3D printing" />
+    <meta
+      property="og:description"
+      content="Set the size, add dividers, and export a ready-to-print 3MF for Bambu Studio or an STL for any printer. Runs in your browser, free and open source."
+    />
+    <meta property="og:image" content="https://bamboox.wilska.fi/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bamb∞x: an orange snap-fit box with six compartments and its lid" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="topbar">
+        <span id="app-name"></span>
+        <nav id="menubar"></nav>
+        <input id="design-name" type="text" autocomplete="off" spellcheck="false" maxlength="60" />
+        <span id="app-status" role="status"></span>
+        <input id="load-input" type="file" accept=".json,application/json" hidden />
+      </header>
+      <div id="workspace">
+        <div id="viewport">
+          <div id="view-switch"></div>
+          <div id="zoom-controls" class="button-group" role="group"></div>
+        </div>
+        <aside id="sidebar">
+          <div id="panel-scroll">
+            <div id="panel"></div>
+            <details id="details" class="card">
+              <summary></summary>
+              <div id="info"></div>
+              <p id="export-hint"></p>
+            </details>
+          </div>
+          <footer id="summary">
+            <div id="notices"></div>
+            <div id="stats"></div>
+            <div id="export">
+              <button id="export-3mf-button" type="button" class="primary"></button>
+              <button id="export-button" type="button"></button>
+            </div>
+            <p id="export-status" role="status"></p>
+          </footer>
+        </aside>
+      </div>
+    </div>
+    <dialog id="settings"></dialog>
+    <dialog id="about"></dialog>
+    <dialog id="library"></dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

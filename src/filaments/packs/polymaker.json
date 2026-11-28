@@ -1,0 +1,2157 @@
+{
+  "id": "polymaker",
+  "vendor": "Polymaker",
+  "note": "Collected 2026-11-24. Colours: the hex table on wiki.polymaker.com. Density, temperature ranges (the middle of the range is used) and flow limits: the product pages and technical data on wiki.polymaker.com; flow limits are the \"up to\" figures Polymaker states. PolyLite PLA, PolyTerra PLA, PolyLite PETG, PolyLite ABS and ASA keep the values of the Polymaker presets shipped with Bambu Studio 02.09.01.70. Prices are list prices per kg in USD from shop.polymaker.com, converted from the spool size where no 1 kg spool is sold; enter your own price in the settings.",
+  "filaments": [
+    {
+      "id": "polylite-pla",
+      "name": "PolyLite PLA",
+      "base": "pla",
+      "density": 1.24,
+      "pricePerKg": 25.4,
+      "nozzleTempC": 220,
+      "bedTempC": 55,
+      "maxFlow": 15,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#030305"
+        },
+        {
+          "name": "White",
+          "hex": "#DDD7D3"
+        },
+        {
+          "name": "Grey",
+          "hex": "#8B8E96"
+        },
+        {
+          "name": "Red",
+          "hex": "#D90102"
+        },
+        {
+          "name": "Blue",
+          "hex": "#013178"
+        },
+        {
+          "name": "Green",
+          "hex": "#30A45F"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#F3AA01"
+        },
+        {
+          "name": "Orange",
+          "hex": "#F36201"
+        },
+        {
+          "name": "Purple",
+          "hex": "#6447A5"
+        },
+        {
+          "name": "Polymaker Teal",
+          "hex": "#48B9C2"
+        },
+        {
+          "name": "Natural",
+          "hex": "#DFD3C3"
+        },
+        {
+          "name": "Brown",
+          "hex": "#4B2A17"
+        },
+        {
+          "name": "Pink",
+          "hex": "#F1A1AF"
+        },
+        {
+          "name": "Magenta",
+          "hex": "#F24574"
+        },
+        {
+          "name": "Beige",
+          "hex": "#C2AB72"
+        },
+        {
+          "name": "Cream",
+          "hex": "#EED1A8"
+        },
+        {
+          "name": "Wine Red",
+          "hex": "#D60212"
+        },
+        {
+          "name": "Olive Green",
+          "hex": "#948902"
+        },
+        {
+          "name": "Jungle Green",
+          "hex": "#4E742D"
+        },
+        {
+          "name": "Lime Green",
+          "hex": "#D5D701"
+        },
+        {
+          "name": "Lemon Yellow",
+          "hex": "#EED230"
+        },
+        {
+          "name": "Stone Blue",
+          "hex": "#487BA2"
+        },
+        {
+          "name": "Aqua Blue",
+          "hex": "#5EBDDB"
+        },
+        {
+          "name": "Azure Blue",
+          "hex": "#0061D5"
+        },
+        {
+          "name": "Steel Grey",
+          "hex": "#5D5E63"
+        },
+        {
+          "name": "Dark Blue",
+          "hex": "#041B3D"
+        },
+        {
+          "name": "Olive Brown",
+          "hex": "#A79565"
+        },
+        {
+          "name": "Dark Gray Green",
+          "hex": "#4C5F46"
+        },
+        {
+          "name": "Cold White",
+          "hex": "#EAECF5"
+        },
+        {
+          "name": "Dark Grey",
+          "hex": "#6E8393"
+        },
+        {
+          "name": "Galaxy Dark Grey",
+          "hex": "#5B6068"
+        },
+        {
+          "name": "Neon Pink",
+          "hex": "#FF3670"
+        },
+        {
+          "name": "Neon Green",
+          "hex": "#00F263"
+        },
+        {
+          "name": "Neon Yellow",
+          "hex": "#E5DB2E"
+        },
+        {
+          "name": "Neon Orange",
+          "hex": "#FF7800"
+        },
+        {
+          "name": "Neon Magenta",
+          "hex": "#F21185"
+        },
+        {
+          "name": "Neon Red",
+          "hex": "#FE2D42"
+        },
+        {
+          "name": "Silk Blue",
+          "hex": "#1A72BD"
+        },
+        {
+          "name": "Silk Lime",
+          "hex": "#A4D111"
+        }
+      ]
+    },
+    {
+      "id": "polylite-pla-pro",
+      "name": "PolyLite PLA Pro",
+      "base": "pla",
+      "density": 1.23,
+      "pricePerKg": 23.99,
+      "nozzleTempC": 205,
+      "bedTempC": 45,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#161619"
+        },
+        {
+          "name": "White",
+          "hex": "#EBECED"
+        },
+        {
+          "name": "Grey",
+          "hex": "#8D8E93"
+        },
+        {
+          "name": "Red",
+          "hex": "#ED2F20"
+        },
+        {
+          "name": "Blue",
+          "hex": "#013276"
+        },
+        {
+          "name": "Army Green",
+          "hex": "#665A30"
+        },
+        {
+          "name": "Silver",
+          "hex": "#8A8D95"
+        },
+        {
+          "name": "Green",
+          "hex": "#31A45F"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#F0AB01"
+        },
+        {
+          "name": "Orange",
+          "hex": "#FE8E1B"
+        },
+        {
+          "name": "Purple",
+          "hex": "#6547A5"
+        },
+        {
+          "name": "Polymaker Teal",
+          "hex": "#5FC7CF"
+        },
+        {
+          "name": "Pink",
+          "hex": "#EE92AA"
+        },
+        {
+          "name": "Army Beige",
+          "hex": "#C28D5E"
+        },
+        {
+          "name": "Light Blue",
+          "hex": "#A8D4E8"
+        },
+        {
+          "name": "Light Green",
+          "hex": "#C0DDA3"
+        },
+        {
+          "name": "Light Yellow",
+          "hex": "#F4DA78"
+        },
+        {
+          "name": "Dark Purple",
+          "hex": "#2C1C30"
+        },
+        {
+          "name": "Brown",
+          "hex": "#634232"
+        },
+        {
+          "name": "Magenta",
+          "hex": "#EF2F64"
+        },
+        {
+          "name": "Light Red",
+          "hex": "#DC605A"
+        },
+        {
+          "name": "Gold",
+          "hex": "#A66301"
+        },
+        {
+          "name": "Bronze",
+          "hex": "#AE6840"
+        },
+        {
+          "name": "Metallic Blue",
+          "hex": "#2D3449"
+        },
+        {
+          "name": "Blue-Green",
+          "hex": "#022B33"
+        },
+        {
+          "name": "Metallic Red",
+          "hex": "#8D352C"
+        },
+        {
+          "name": "Metallic Magenta",
+          "hex": "#743063"
+        },
+        {
+          "name": "Cold White",
+          "hex": "#D6D5DC"
+        },
+        {
+          "name": "Dark Grey",
+          "hex": "#545859"
+        },
+        {
+          "name": "Metallic Chrome",
+          "hex": "#505A5D"
+        },
+        {
+          "name": "Metallic Black",
+          "hex": "#0C0E0C"
+        }
+      ]
+    },
+    {
+      "id": "pla-pro",
+      "name": "PLA Pro",
+      "base": "plaHighSpeed",
+      "density": 1.24,
+      "pricePerKg": 23.99,
+      "nozzleTempC": 220,
+      "bedTempC": 45,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#E2DEDB"
+        },
+        {
+          "name": "Black",
+          "hex": "#0C0E0C"
+        },
+        {
+          "name": "Grey",
+          "hex": "#959FA1"
+        },
+        {
+          "name": "Blue",
+          "hex": "#003287"
+        },
+        {
+          "name": "Red",
+          "hex": "#E20010"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#F4C032"
+        },
+        {
+          "name": "Orange",
+          "hex": "#F97429"
+        },
+        {
+          "name": "Purple",
+          "hex": "#6C5BB1"
+        },
+        {
+          "name": "Polymaker Teal",
+          "hex": "#50DAE4"
+        },
+        {
+          "name": "Green",
+          "hex": "#2D9E59"
+        },
+        {
+          "name": "Army Beige",
+          "hex": "#D0B082"
+        },
+        {
+          "name": "Army Green",
+          "hex": "#757330"
+        },
+        {
+          "name": "Blue-Green",
+          "hex": "#113B41"
+        },
+        {
+          "name": "Brown",
+          "hex": "#7E5B45"
+        },
+        {
+          "name": "Cold White",
+          "hex": "#D9DAE0"
+        },
+        {
+          "name": "Dark Grey",
+          "hex": "#707674"
+        },
+        {
+          "name": "Dark Purple",
+          "hex": "#564C6D"
+        },
+        {
+          "name": "Light Blue",
+          "hex": "#B2DEEF"
+        },
+        {
+          "name": "Light Green",
+          "hex": "#AEDE9C"
+        },
+        {
+          "name": "Light Red",
+          "hex": "#EF6063"
+        },
+        {
+          "name": "Light Yellow",
+          "hex": "#EEE96F"
+        },
+        {
+          "name": "Magenta",
+          "hex": "#FB3D7C"
+        },
+        {
+          "name": "Pink",
+          "hex": "#F2BDD0"
+        }
+      ]
+    },
+    {
+      "id": "polysonic-pla",
+      "name": "PolySonic PLA",
+      "base": "plaHighSpeed",
+      "density": 1.23,
+      "pricePerKg": 19.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "maxFlow": 24,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#E2DEDB"
+        },
+        {
+          "name": "Black",
+          "hex": "#0C0E0C"
+        },
+        {
+          "name": "Grey",
+          "hex": "#73767D"
+        },
+        {
+          "name": "Blue",
+          "hex": "#00307E"
+        },
+        {
+          "name": "Red",
+          "hex": "#E62216"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#F4C032"
+        },
+        {
+          "name": "Orange",
+          "hex": "#F97429"
+        },
+        {
+          "name": "Purple",
+          "hex": "#6C5BB1"
+        },
+        {
+          "name": "Polymaker Teal",
+          "hex": "#50DAE4"
+        },
+        {
+          "name": "Green",
+          "hex": "#2D9E59"
+        }
+      ]
+    },
+    {
+      "id": "polymax-pla",
+      "name": "PolyMax PLA",
+      "base": "pla",
+      "density": 1.2,
+      "pricePerKg": 39.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#161619"
+        },
+        {
+          "name": "White",
+          "hex": "#EBECED"
+        },
+        {
+          "name": "Grey",
+          "hex": "#8D8E93"
+        },
+        {
+          "name": "Red",
+          "hex": "#ED2F20"
+        },
+        {
+          "name": "Blue",
+          "hex": "#013178"
+        },
+        {
+          "name": "Green",
+          "hex": "#31A45F"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#F0AB01"
+        },
+        {
+          "name": "Orange",
+          "hex": "#FE8E1B"
+        },
+        {
+          "name": "Purple",
+          "hex": "#6647A3"
+        },
+        {
+          "name": "Polymaker Teal",
+          "hex": "#4ABAC2"
+        },
+        {
+          "name": "Pink",
+          "hex": "#F02F63"
+        },
+        {
+          "name": "FDE Beige",
+          "hex": "#90755D"
+        }
+      ]
+    },
+    {
+      "id": "ht-pla",
+      "name": "HT-PLA",
+      "base": "plaHighSpeed",
+      "density": 1.29,
+      "pricePerKg": 21.99,
+      "nozzleTempC": 220,
+      "bedTempC": 45,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#070707"
+        },
+        {
+          "name": "White",
+          "hex": "#F3F3F1"
+        },
+        {
+          "name": "Grey",
+          "hex": "#6C7477"
+        },
+        {
+          "name": "Blue",
+          "hex": "#0F5EA0"
+        },
+        {
+          "name": "Red",
+          "hex": "#AC0200"
+        },
+        {
+          "name": "Green",
+          "hex": "#05AF47"
+        },
+        {
+          "name": "Teal",
+          "hex": "#5FCCB7"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#F0C940"
+        },
+        {
+          "name": "Orange",
+          "hex": "#DC6E38"
+        },
+        {
+          "name": "Brown",
+          "hex": "#4D2D1C"
+        }
+      ]
+    },
+    {
+      "id": "ht-pla-gf",
+      "name": "HT-PLA-GF",
+      "base": "plaCF",
+      "density": 1.34,
+      "pricePerKg": 27.99,
+      "nozzleTempC": 220,
+      "bedTempC": 45,
+      "finish": "matte",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#18191B"
+        },
+        {
+          "name": "White",
+          "hex": "#EFF0EB"
+        },
+        {
+          "name": "Grey",
+          "hex": "#91999F"
+        },
+        {
+          "name": "Blue",
+          "hex": "#084989"
+        },
+        {
+          "name": "Army Green",
+          "hex": "#61583C"
+        },
+        {
+          "name": "Power Tool Yellow",
+          "hex": "#F6B649"
+        },
+        {
+          "name": "Power Tool Red",
+          "hex": "#CA4140"
+        },
+        {
+          "name": "Power Tool Green",
+          "hex": "#CECF45"
+        },
+        {
+          "name": "Power Tool Teal",
+          "hex": "#215966"
+        }
+      ]
+    },
+    {
+      "id": "polylite-pla-cf",
+      "name": "PolyLite PLA-CF",
+      "base": "plaCF",
+      "density": 1.29,
+      "pricePerKg": 29.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "finish": "matte",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#302F31"
+        }
+      ]
+    },
+    {
+      "id": "polyterra-pla",
+      "name": "PolyTerra PLA",
+      "base": "pla",
+      "density": 1.31,
+      "pricePerKg": 25.4,
+      "nozzleTempC": 220,
+      "bedTempC": 55,
+      "maxFlow": 22,
+      "finish": "matte",
+      "colors": [
+        {
+          "name": "Matte Muted White",
+          "hex": "#BBADA4"
+        },
+        {
+          "name": "Matte Muted Green",
+          "hex": "#777E71"
+        },
+        {
+          "name": "Matte Muted Blue",
+          "hex": "#5F778E"
+        },
+        {
+          "name": "Matte Muted Purple",
+          "hex": "#7C5C78"
+        },
+        {
+          "name": "Matte Muted Red",
+          "hex": "#D84B2E"
+        },
+        {
+          "name": "Matte Charcoal Black",
+          "hex": "#2F2E30"
+        },
+        {
+          "name": "Matte Cotton White",
+          "hex": "#F4EFEB"
+        },
+        {
+          "name": "Matte Fossil Grey",
+          "hex": "#8A8C94"
+        },
+        {
+          "name": "Matte Lava Red",
+          "hex": "#ED2F2E"
+        },
+        {
+          "name": "Matte Sapphire Blue",
+          "hex": "#0163A6"
+        },
+        {
+          "name": "Matte Arctic Teal",
+          "hex": "#61BCC3"
+        },
+        {
+          "name": "Matte Lime Green",
+          "hex": "#D7D602"
+        },
+        {
+          "name": "Matte Army Purple",
+          "hex": "#36364A"
+        },
+        {
+          "name": "Matte Ash Grey",
+          "hex": "#485155"
+        },
+        {
+          "name": "Matte Electric Indigo",
+          "hex": "#6858A9"
+        },
+        {
+          "name": "Matte Pastel Periwinkle",
+          "hex": "#ADB4E6"
+        },
+        {
+          "name": "Matte Sky Blue",
+          "hex": "#1AC5FC"
+        },
+        {
+          "name": "Matte Lotus Pink",
+          "hex": "#DD76C0"
+        },
+        {
+          "name": "Matte Forest Green",
+          "hex": "#60AD70"
+        },
+        {
+          "name": "Matte Sunrise Orange",
+          "hex": "#F88B17"
+        },
+        {
+          "name": "Matte Savannah Yellow",
+          "hex": "#F3C432"
+        },
+        {
+          "name": "Matte Lavender Purple",
+          "hex": "#9572BF"
+        },
+        {
+          "name": "Matte Pastel Peach",
+          "hex": "#F6BF8B"
+        },
+        {
+          "name": "Matte Pastel Banana",
+          "hex": "#F7D475"
+        },
+        {
+          "name": "Matte Pastel Candy",
+          "hex": "#F0D6D9"
+        },
+        {
+          "name": "Matte Pastel Mint",
+          "hex": "#D2DEBB"
+        },
+        {
+          "name": "Matte Earth Brown",
+          "hex": "#7C594A"
+        },
+        {
+          "name": "Matte Sakura Pink",
+          "hex": "#EAADBD"
+        },
+        {
+          "name": "Matte Pastel Peanut",
+          "hex": "#BF9573"
+        },
+        {
+          "name": "Matte Pastel Ice",
+          "hex": "#A4D0DF"
+        },
+        {
+          "name": "Matte Pastel Watermelon",
+          "hex": "#EE474B"
+        },
+        {
+          "name": "Matte Army Red",
+          "hex": "#BF312E"
+        },
+        {
+          "name": "Matte Army Blue",
+          "hex": "#2E4462"
+        },
+        {
+          "name": "Matte Army Dark Green",
+          "hex": "#5F6244"
+        },
+        {
+          "name": "Matte Army Light Green",
+          "hex": "#AB8C02"
+        },
+        {
+          "name": "Matte Army Brown",
+          "hex": "#795A4D"
+        },
+        {
+          "name": "Matte Wood Brown",
+          "hex": "#AB7449"
+        },
+        {
+          "name": "Matte Army Beige",
+          "hex": "#DBBAA5"
+        }
+      ]
+    },
+    {
+      "id": "panchroma-pla",
+      "name": "Panchroma PLA",
+      "base": "plaHighSpeed",
+      "density": 1.32,
+      "pricePerKg": 19.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "maxFlow": 28,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "White",
+          "hex": "#EBF7FF"
+        },
+        {
+          "name": "Grey",
+          "hex": "#8C9099"
+        },
+        {
+          "name": "Steel Grey",
+          "hex": "#616469"
+        },
+        {
+          "name": "Red",
+          "hex": "#E72F1D"
+        },
+        {
+          "name": "Blue",
+          "hex": "#003776"
+        },
+        {
+          "name": "Black",
+          "hex": "#080A0D"
+        },
+        {
+          "name": "Green",
+          "hex": "#06924D"
+        },
+        {
+          "name": "Orange",
+          "hex": "#F67405"
+        },
+        {
+          "name": "Pink",
+          "hex": "#F1A1AF"
+        },
+        {
+          "name": "Purple",
+          "hex": "#6C47B2"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#FFE800"
+        },
+        {
+          "name": "Wine Red",
+          "hex": "#D60212"
+        },
+        {
+          "name": "Jungle Green",
+          "hex": "#4E742D"
+        },
+        {
+          "name": "Olive Green",
+          "hex": "#948902"
+        },
+        {
+          "name": "Beige",
+          "hex": "#C2AB72"
+        },
+        {
+          "name": "Aqua Blue",
+          "hex": "#5EBDDB"
+        },
+        {
+          "name": "Stone Blue",
+          "hex": "#487BA2"
+        },
+        {
+          "name": "Brown",
+          "hex": "#55331A"
+        },
+        {
+          "name": "Lemon Yellow",
+          "hex": "#EED230"
+        },
+        {
+          "name": "Polymaker Teal",
+          "hex": "#4CC0C7"
+        },
+        {
+          "name": "Cream",
+          "hex": "#EED1A8"
+        },
+        {
+          "name": "Lime Green",
+          "hex": "#D5D701"
+        },
+        {
+          "name": "Magenta",
+          "hex": "#F24574"
+        },
+        {
+          "name": "Azure Blue",
+          "hex": "#0066D9"
+        },
+        {
+          "name": "Tan",
+          "hex": "#A79E82"
+        },
+        {
+          "name": "Dark Olive Drab",
+          "hex": "#575B54"
+        },
+        {
+          "name": "Cold White",
+          "hex": "#D9DFE5"
+        },
+        {
+          "name": "Dark Grey",
+          "hex": "#485259"
+        }
+      ]
+    },
+    {
+      "id": "panchroma-matte-pla",
+      "name": "Panchroma Matte PLA",
+      "base": "pla",
+      "density": 1.37,
+      "pricePerKg": 19.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "maxFlow": 24,
+      "finish": "matte",
+      "colors": [
+        {
+          "name": "Sky Blue",
+          "hex": "#1AC5FC"
+        },
+        {
+          "name": "Lotus Pink",
+          "hex": "#DD76C0"
+        },
+        {
+          "name": "Arctic Teal",
+          "hex": "#61BCC3"
+        },
+        {
+          "name": "Army Beige",
+          "hex": "#DBBAA5"
+        },
+        {
+          "name": "Army Blue",
+          "hex": "#2E4462"
+        },
+        {
+          "name": "Army Brown",
+          "hex": "#795A4D"
+        },
+        {
+          "name": "Army Dark Green",
+          "hex": "#5F6244"
+        },
+        {
+          "name": "Army Light Green",
+          "hex": "#AB8C02"
+        },
+        {
+          "name": "Army Purple",
+          "hex": "#36364A"
+        },
+        {
+          "name": "Army Red",
+          "hex": "#BF312E"
+        },
+        {
+          "name": "Ash Grey",
+          "hex": "#485155"
+        },
+        {
+          "name": "Charcoal Black",
+          "hex": "#2F2E30"
+        },
+        {
+          "name": "Cotton White",
+          "hex": "#F4EFEB"
+        },
+        {
+          "name": "Earth Brown",
+          "hex": "#7C594A"
+        },
+        {
+          "name": "Electric Indigo",
+          "hex": "#6858A9"
+        },
+        {
+          "name": "Forest Green",
+          "hex": "#60AD70"
+        },
+        {
+          "name": "Fossil Grey",
+          "hex": "#8A8C94"
+        },
+        {
+          "name": "Lava Red",
+          "hex": "#ED2F2E"
+        },
+        {
+          "name": "Lavender Purple",
+          "hex": "#9572BF"
+        },
+        {
+          "name": "Lime Green",
+          "hex": "#D7D602"
+        },
+        {
+          "name": "Muted Blue",
+          "hex": "#5F778E"
+        },
+        {
+          "name": "Muted Green",
+          "hex": "#777E71"
+        },
+        {
+          "name": "Muted Purple",
+          "hex": "#7C5C78"
+        },
+        {
+          "name": "Muted Red",
+          "hex": "#D84B2E"
+        },
+        {
+          "name": "Muted White",
+          "hex": "#BBADA4"
+        },
+        {
+          "name": "Pastel Banana",
+          "hex": "#F7D475"
+        },
+        {
+          "name": "Pastel Candy",
+          "hex": "#F0D6D9"
+        },
+        {
+          "name": "Pastel Ice",
+          "hex": "#A4D0DF"
+        },
+        {
+          "name": "Pastel Mint",
+          "hex": "#D2DEBB"
+        },
+        {
+          "name": "Pastel Peach",
+          "hex": "#F6BF8B"
+        },
+        {
+          "name": "Pastel Peanut",
+          "hex": "#BF9573"
+        },
+        {
+          "name": "Pastel Watermelon",
+          "hex": "#EE474B"
+        },
+        {
+          "name": "Pastel Periwinkle",
+          "hex": "#ADB4E6"
+        },
+        {
+          "name": "Sakura Pink",
+          "hex": "#EAADBD"
+        },
+        {
+          "name": "Sapphire Blue",
+          "hex": "#0163A6"
+        },
+        {
+          "name": "Savannah Yellow",
+          "hex": "#F3C432"
+        },
+        {
+          "name": "Sunrise Orange",
+          "hex": "#F88B17"
+        },
+        {
+          "name": "Wood Brown",
+          "hex": "#AB7449"
+        }
+      ]
+    },
+    {
+      "id": "panchroma-satin-pla",
+      "name": "Panchroma Satin PLA",
+      "base": "pla",
+      "density": 1.24,
+      "pricePerKg": 19.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "maxFlow": 24,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Blue",
+          "hex": "#0162A6"
+        },
+        {
+          "name": "Green",
+          "hex": "#5EAB71"
+        },
+        {
+          "name": "Grey",
+          "hex": "#797E89"
+        },
+        {
+          "name": "Orange",
+          "hex": "#FE9217"
+        },
+        {
+          "name": "Polymaker Teal",
+          "hex": "#61BBC1"
+        },
+        {
+          "name": "Purple",
+          "hex": "#9272C1"
+        },
+        {
+          "name": "Red",
+          "hex": "#DA1521"
+        },
+        {
+          "name": "White",
+          "hex": "#F5F0EC"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#F4C131"
+        },
+        {
+          "name": "Black",
+          "hex": "#302E30"
+        }
+      ]
+    },
+    {
+      "id": "panchroma-silk-pla",
+      "name": "Panchroma Silk PLA",
+      "base": "plaSilk",
+      "density": 1.24,
+      "pricePerKg": 19.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "finish": "silk",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#363538"
+        },
+        {
+          "name": "Blue",
+          "hex": "#4999C9"
+        },
+        {
+          "name": "Brass",
+          "hex": "#968162"
+        },
+        {
+          "name": "Bronze",
+          "hex": "#AF6B4C"
+        },
+        {
+          "name": "Chrome",
+          "hex": "#85898B"
+        },
+        {
+          "name": "Gold",
+          "hex": "#C49449"
+        },
+        {
+          "name": "Green",
+          "hex": "#55B687"
+        },
+        {
+          "name": "Light Blue",
+          "hex": "#4CC1CB"
+        },
+        {
+          "name": "Lime",
+          "hex": "#C4CF4C"
+        },
+        {
+          "name": "Magenta",
+          "hex": "#AA538E"
+        },
+        {
+          "name": "Orange",
+          "hex": "#EB6232"
+        },
+        {
+          "name": "Peridot Green",
+          "hex": "#7F865B"
+        },
+        {
+          "name": "Quartz Pink",
+          "hex": "#DBBBBB"
+        },
+        {
+          "name": "Purple",
+          "hex": "#786BB0"
+        },
+        {
+          "name": "Red",
+          "hex": "#C1443F"
+        },
+        {
+          "name": "Rose",
+          "hex": "#CF6076"
+        },
+        {
+          "name": "Rose Gold",
+          "hex": "#CBB0B1"
+        },
+        {
+          "name": "Silver",
+          "hex": "#BCC2C8"
+        },
+        {
+          "name": "Teal",
+          "hex": "#66C2B6"
+        },
+        {
+          "name": "White",
+          "hex": "#DFE4E4"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#EEC810"
+        },
+        {
+          "name": "Dark Blue",
+          "hex": "#23599A"
+        },
+        {
+          "name": "Gunmetal Grey",
+          "hex": "#676B6A"
+        },
+        {
+          "name": "Periwinkle",
+          "hex": "#768EC7"
+        }
+      ]
+    },
+    {
+      "id": "panchroma-translucent-pla",
+      "name": "Panchroma Translucent PLA",
+      "base": "pla",
+      "density": 1.17,
+      "pricePerKg": 19.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "maxFlow": 16,
+      "finish": "glossy",
+      "colors": [
+        {
+          "name": "Cyan",
+          "hex": "#08ABFB"
+        },
+        {
+          "name": "Magenta",
+          "hex": "#D93B90"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#F9ED3D"
+        },
+        {
+          "name": "Grey",
+          "hex": "#9199A4"
+        },
+        {
+          "name": "Natural",
+          "hex": "#E8E6D0"
+        }
+      ]
+    },
+    {
+      "id": "panchroma-metallic-pla",
+      "name": "Panchroma Metallic PLA",
+      "base": "pla",
+      "density": 1.17,
+      "pricePerKg": 24.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "maxFlow": 16,
+      "finish": "silk",
+      "colors": [
+        {
+          "name": "Gold",
+          "hex": "#DA9F1D"
+        },
+        {
+          "name": "Silver",
+          "hex": "#7A838E"
+        },
+        {
+          "name": "Bronze",
+          "hex": "#926043"
+        },
+        {
+          "name": "Blue",
+          "hex": "#2C3449"
+        },
+        {
+          "name": "Green",
+          "hex": "#434D43"
+        }
+      ]
+    },
+    {
+      "id": "panchroma-galaxy-pla",
+      "name": "Panchroma Galaxy PLA",
+      "base": "pla",
+      "density": 1.17,
+      "pricePerKg": 24.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "maxFlow": 16,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#161617"
+        },
+        {
+          "name": "Dark Blue",
+          "hex": "#18192D"
+        },
+        {
+          "name": "Dark Green",
+          "hex": "#13484D"
+        },
+        {
+          "name": "Dark Red",
+          "hex": "#451E14"
+        },
+        {
+          "name": "Dark Grey",
+          "hex": "#4E5658"
+        }
+      ]
+    },
+    {
+      "id": "panchroma-starlight-pla",
+      "name": "Panchroma Starlight PLA",
+      "base": "pla",
+      "density": 1.17,
+      "pricePerKg": 29.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "maxFlow": 16,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Mars",
+          "hex": "#962E31"
+        },
+        {
+          "name": "Mercury",
+          "hex": "#33322D"
+        },
+        {
+          "name": "Meteor",
+          "hex": "#2F3117"
+        },
+        {
+          "name": "Nebula",
+          "hex": "#462F32"
+        },
+        {
+          "name": "Neptune",
+          "hex": "#113148"
+        },
+        {
+          "name": "Twilight",
+          "hex": "#1E3445"
+        },
+        {
+          "name": "Aurora",
+          "hex": "#314530"
+        },
+        {
+          "name": "Comet",
+          "hex": "#1F312A"
+        },
+        {
+          "name": "Jupiter",
+          "hex": "#774718"
+        },
+        {
+          "name": "Midnight",
+          "hex": "#475A64"
+        },
+        {
+          "name": "Pulsar",
+          "hex": "#5C7BC1"
+        }
+      ]
+    },
+    {
+      "id": "panchroma-celestial-pla",
+      "name": "Panchroma Celestial PLA",
+      "base": "pla",
+      "density": 1.17,
+      "pricePerKg": 24.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "maxFlow": 16,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Blue",
+          "hex": "#6ADCF7"
+        },
+        {
+          "name": "Green",
+          "hex": "#6FE2D2"
+        },
+        {
+          "name": "Purple",
+          "hex": "#9678C8"
+        },
+        {
+          "name": "White",
+          "hex": "#DCDAD0"
+        },
+        {
+          "name": "Light Yellow",
+          "hex": "#D7CE89"
+        },
+        {
+          "name": "Light Pink",
+          "hex": "#C3ADB8"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#F4C76A"
+        }
+      ]
+    },
+    {
+      "id": "panchroma-marble-pla",
+      "name": "Panchroma Marble PLA",
+      "base": "pla",
+      "density": 1.17,
+      "pricePerKg": 20.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "maxFlow": 24,
+      "finish": "matte",
+      "colors": [
+        {
+          "name": "Marble Sandstone",
+          "hex": "#C1BE97"
+        },
+        {
+          "name": "Marble Slate Grey",
+          "hex": "#94B9C2"
+        },
+        {
+          "name": "Marble White",
+          "hex": "#D7D4DA"
+        },
+        {
+          "name": "Marble Limestone",
+          "hex": "#BCBEBE"
+        },
+        {
+          "name": "Marble Brick",
+          "hex": "#CD7456"
+        }
+      ]
+    },
+    {
+      "id": "panchroma-luminous-pla",
+      "name": "Panchroma Luminous PLA",
+      "base": "pla",
+      "density": 1.17,
+      "pricePerKg": 24.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "maxFlow": 16,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Blue",
+          "hex": "#5FA8C2"
+        },
+        {
+          "name": "Green",
+          "hex": "#BFEB8C"
+        },
+        {
+          "name": "Orange",
+          "hex": "#FEBE5F"
+        },
+        {
+          "name": "Pink",
+          "hex": "#FE9176"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#EEDC48"
+        }
+      ]
+    },
+    {
+      "id": "panchroma-neon-pla",
+      "name": "Panchroma Neon PLA",
+      "base": "pla",
+      "density": 1.17,
+      "pricePerKg": 24.99,
+      "nozzleTempC": 210,
+      "bedTempC": 45,
+      "maxFlow": 16,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Pink",
+          "hex": "#FF3670"
+        },
+        {
+          "name": "Green",
+          "hex": "#00F263"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#E5DB2E"
+        },
+        {
+          "name": "Orange",
+          "hex": "#FF7800"
+        },
+        {
+          "name": "Magenta",
+          "hex": "#F21185"
+        },
+        {
+          "name": "Red",
+          "hex": "#FE2D42"
+        }
+      ]
+    },
+    {
+      "id": "polylite-petg",
+      "name": "PolyLite PETG",
+      "base": "petg",
+      "density": 1.27,
+      "pricePerKg": 30,
+      "nozzleTempC": 255,
+      "bedTempC": 70,
+      "maxFlow": 11.5,
+      "finish": "glossy",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#161618"
+        },
+        {
+          "name": "White",
+          "hex": "#EEEBEA"
+        },
+        {
+          "name": "Grey",
+          "hex": "#8C8D93"
+        },
+        {
+          "name": "Red",
+          "hex": "#D92B1C"
+        },
+        {
+          "name": "Green",
+          "hex": "#007A44"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#EEA800"
+        },
+        {
+          "name": "Blue",
+          "hex": "#013178"
+        },
+        {
+          "name": "Purple",
+          "hex": "#6347A5"
+        },
+        {
+          "name": "Orange",
+          "hex": "#F37715"
+        },
+        {
+          "name": "Polymaker Teal",
+          "hex": "#0091A5"
+        },
+        {
+          "name": "Clear",
+          "hex": "#DBD5D6"
+        },
+        {
+          "name": "Silver",
+          "hex": "#5F5E5F"
+        },
+        {
+          "name": "Gold",
+          "hex": "#A85D00"
+        },
+        {
+          "name": "Translucent Red",
+          "hex": "#BE0017"
+        },
+        {
+          "name": "Translucent Blue",
+          "hex": "#01062F"
+        },
+        {
+          "name": "Translucent Green",
+          "hex": "#005F2F"
+        },
+        {
+          "name": "Dark Blue",
+          "hex": "#151C2F"
+        },
+        {
+          "name": "Dark Green",
+          "hex": "#2C342D"
+        },
+        {
+          "name": "Black*2",
+          "hex": "#161618"
+        },
+        {
+          "name": "Magenta",
+          "hex": "#C1015B"
+        },
+        {
+          "name": "Pink",
+          "hex": "#EE94A5"
+        },
+        {
+          "name": "Lime",
+          "hex": "#D8DB00"
+        },
+        {
+          "name": "Electric Blue",
+          "hex": "#0076C1"
+        },
+        {
+          "name": "Dark Grey",
+          "hex": "#6C6D71"
+        },
+        {
+          "name": "Dark Purple",
+          "hex": "#2E1A47"
+        },
+        {
+          "name": "Transparent",
+          "hex": "#DAD5D2"
+        }
+      ]
+    },
+    {
+      "id": "petg",
+      "name": "PETG",
+      "base": "petg",
+      "density": 1.3,
+      "pricePerKg": 19.99,
+      "nozzleTempC": 250,
+      "bedTempC": 65,
+      "maxFlow": 22,
+      "finish": "glossy",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#070908"
+        },
+        {
+          "name": "White",
+          "hex": "#F8FAF8"
+        },
+        {
+          "name": "Grey",
+          "hex": "#A7AEB2"
+        },
+        {
+          "name": "Red",
+          "hex": "#C23320"
+        },
+        {
+          "name": "Orange",
+          "hex": "#DC7C40"
+        },
+        {
+          "name": "Blue",
+          "hex": "#1B3B99"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#FBE95C"
+        },
+        {
+          "name": "Dark Grey",
+          "hex": "#363D40"
+        },
+        {
+          "name": "Teal",
+          "hex": "#74CABF"
+        },
+        {
+          "name": "Silver",
+          "hex": "#707478"
+        },
+        {
+          "name": "Green",
+          "hex": "#38B837"
+        },
+        {
+          "name": "Electric Blue",
+          "hex": "#3E8CE4"
+        },
+        {
+          "name": "Purple",
+          "hex": "#6947B8"
+        },
+        {
+          "name": "Dark Blue",
+          "hex": "#081B36"
+        },
+        {
+          "name": "Lime",
+          "hex": "#F8FF6B"
+        },
+        {
+          "name": "Dark Green",
+          "hex": "#223622"
+        },
+        {
+          "name": "Magenta",
+          "hex": "#DC5D8C"
+        },
+        {
+          "name": "Pink",
+          "hex": "#F5BEE9"
+        },
+        {
+          "name": "Dark Purple",
+          "hex": "#352A3B"
+        },
+        {
+          "name": "Army Brown",
+          "hex": "#1F1813"
+        }
+      ]
+    },
+    {
+      "id": "polymax-petg",
+      "name": "PolyMax PETG",
+      "base": "petg",
+      "density": 1.24,
+      "pricePerKg": 39.99,
+      "nozzleTempC": 245,
+      "bedTempC": 75,
+      "finish": "glossy",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#181718"
+        },
+        {
+          "name": "White",
+          "hex": "#EFECEB"
+        }
+      ]
+    },
+    {
+      "id": "fiberon-petg-rcf08",
+      "name": "Fiberon PETG-rCF08",
+      "base": "petgCF",
+      "density": 1.3,
+      "pricePerKg": 39.98,
+      "nozzleTempC": 255,
+      "bedTempC": 65,
+      "finish": "matte",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#302E2F"
+        }
+      ]
+    },
+    {
+      "id": "polylite-abs",
+      "name": "PolyLite ABS",
+      "base": "abs",
+      "density": 1.03,
+      "pricePerKg": 26.9,
+      "nozzleTempC": 270,
+      "bedTempC": 90,
+      "maxFlow": 15,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#16161A"
+        },
+        {
+          "name": "White",
+          "hex": "#F0EBE8"
+        },
+        {
+          "name": "Grey",
+          "hex": "#8C8D93"
+        },
+        {
+          "name": "Red",
+          "hex": "#F3442B"
+        },
+        {
+          "name": "Green",
+          "hex": "#479161"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#EDA900"
+        },
+        {
+          "name": "Blue",
+          "hex": "#003276"
+        },
+        {
+          "name": "Purple",
+          "hex": "#6545A5"
+        },
+        {
+          "name": "Orange",
+          "hex": "#F57517"
+        },
+        {
+          "name": "Teal",
+          "hex": "#01ACBA"
+        },
+        {
+          "name": "Dark Grey",
+          "hex": "#474648"
+        },
+        {
+          "name": "Pink",
+          "hex": "#FFA7C4"
+        },
+        {
+          "name": "Lime",
+          "hex": "#C4D100"
+        },
+        {
+          "name": "Light Blue",
+          "hex": "#8EDBEB"
+        },
+        {
+          "name": "Gold",
+          "hex": "#BD6200"
+        },
+        {
+          "name": "Galaxy Orange",
+          "hex": "#F57517"
+        },
+        {
+          "name": "Galaxy Purple",
+          "hex": "#6545A5"
+        },
+        {
+          "name": "Galaxy Dark Grey",
+          "hex": "#474648"
+        },
+        {
+          "name": "Galaxy Teal",
+          "hex": "#2DCCD3"
+        },
+        {
+          "name": "Black*2",
+          "hex": "#16161A"
+        },
+        {
+          "name": "Neon Magenta",
+          "hex": "#F6162E"
+        },
+        {
+          "name": "Neon Orange",
+          "hex": "#FE602B"
+        },
+        {
+          "name": "Neon Yellow",
+          "hex": "#FFC001"
+        },
+        {
+          "name": "Neon Green",
+          "hex": "#77F0A2"
+        },
+        {
+          "name": "Metallic Blue",
+          "hex": "#0D2441"
+        },
+        {
+          "name": "Metallic Green",
+          "hex": "#3D441E"
+        },
+        {
+          "name": "Dark Purple",
+          "hex": "#46394E"
+        },
+        {
+          "name": "Galaxy Black",
+          "hex": "#212721"
+        },
+        {
+          "name": "Natural",
+          "hex": "#F7F5ED"
+        },
+        {
+          "name": "Polymaker Teal",
+          "hex": "#0094A4"
+        }
+      ]
+    },
+    {
+      "id": "polylite-asa",
+      "name": "ASA (PolyLite ASA)",
+      "base": "asa",
+      "density": 1.02,
+      "pricePerKg": 23.6,
+      "nozzleTempC": 260,
+      "bedTempC": 100,
+      "maxFlow": 13,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#17161A"
+        },
+        {
+          "name": "White",
+          "hex": "#DBD7D6"
+        },
+        {
+          "name": "Grey",
+          "hex": "#8D8E92"
+        },
+        {
+          "name": "Red",
+          "hex": "#D82B1C"
+        },
+        {
+          "name": "Blue",
+          "hex": "#003576"
+        },
+        {
+          "name": "Natural",
+          "hex": "#DFD3C3"
+        },
+        {
+          "name": "Orange",
+          "hex": "#F37716"
+        },
+        {
+          "name": "Purple",
+          "hex": "#5F4793"
+        },
+        {
+          "name": "Army Green",
+          "hex": "#5C5E31"
+        },
+        {
+          "name": "Black*2",
+          "hex": "#17161A"
+        },
+        {
+          "name": "Polymaker Teal",
+          "hex": "#0094A4"
+        },
+        {
+          "name": "Green",
+          "hex": "#2E784D"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#EEC000"
+        },
+        {
+          "name": "Army Brown",
+          "hex": "#624234"
+        },
+        {
+          "name": "Galaxy Blue",
+          "hex": "#012C61"
+        },
+        {
+          "name": "Galaxy Red",
+          "hex": "#BF1A11"
+        },
+        {
+          "name": "Galaxy Green",
+          "hex": "#2E764C"
+        },
+        {
+          "name": "Dark Grey",
+          "hex": "#48474A"
+        },
+        {
+          "name": "Pop Blue",
+          "hex": "#008DC3"
+        },
+        {
+          "name": "Pop Pink",
+          "hex": "#D83076"
+        },
+        {
+          "name": "Pop Green",
+          "hex": "#77D730"
+        },
+        {
+          "name": "Jet Black",
+          "hex": "#161618"
+        },
+        {
+          "name": "Olive Brown",
+          "hex": "#A79565"
+        },
+        {
+          "name": "Dark Gray Green",
+          "hex": "#4C5F46"
+        },
+        {
+          "name": "Dark Purple",
+          "hex": "#46394E"
+        },
+        {
+          "name": "Galaxy Black",
+          "hex": "#212721"
+        }
+      ]
+    },
+    {
+      "id": "polyflex-tpu90",
+      "name": "PolyFlex TPU90",
+      "base": "tpu",
+      "density": 1.21,
+      "pricePerKg": 53.32,
+      "nozzleTempC": 220,
+      "bedTempC": 40,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#16161A"
+        },
+        {
+          "name": "White",
+          "hex": "#F0EBE8"
+        },
+        {
+          "name": "Grey",
+          "hex": "#80837C"
+        },
+        {
+          "name": "Clear",
+          "hex": "#DBD5D6"
+        },
+        {
+          "name": "Polymaker Teal",
+          "hex": "#01ACBA"
+        }
+      ]
+    },
+    {
+      "id": "polyflex-tpu95",
+      "name": "PolyFlex TPU95",
+      "base": "tpu",
+      "density": 1.22,
+      "pricePerKg": 39.99,
+      "nozzleTempC": 220,
+      "bedTempC": 40,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#16161A"
+        },
+        {
+          "name": "White",
+          "hex": "#F0EBE8"
+        },
+        {
+          "name": "Red",
+          "hex": "#F3442B"
+        },
+        {
+          "name": "Yellow",
+          "hex": "#EDA900"
+        },
+        {
+          "name": "Blue",
+          "hex": "#338CC7"
+        },
+        {
+          "name": "Orange",
+          "hex": "#F57517"
+        },
+        {
+          "name": "Polymaker Teal",
+          "hex": "#5FB5AC"
+        },
+        {
+          "name": "Grey",
+          "hex": "#80837C"
+        }
+      ]
+    },
+    {
+      "id": "polyflex-tpu95-hf",
+      "name": "PolyFlex TPU95-HF",
+      "base": "tpu",
+      "density": 1.16,
+      "pricePerKg": 49.99,
+      "nozzleTempC": 215,
+      "bedTempC": 40,
+      "finish": "normal",
+      "colors": [
+        {
+          "name": "Black",
+          "hex": "#16161A"
+        },
+        {
+          "name": "White",
+          "hex": "#F0EBE8"
+        },
+        {
+          "name": "Clear",
+          "hex": "#DBD5D6"
+        }
+      ]
+    }
+  ]
+}

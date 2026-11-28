@@ -1,0 +1,438 @@
+// Finnish texts. Every language file exports the same names with the same shapes;
+// ui/strings.ts picks one. Add a text here and in every other language file.
+
+/** Labels for enum options, keyed by `${paramKey}.${value}`. */
+export const ENUM_LABELS: Record<string, string> = {
+  'dimensionMode.inner': 'Sisämitat',
+  'dimensionMode.outer': 'Ulkomitat',
+  'quality.standard': 'Normaali',
+  'quality.fine': 'Hieno (ohuempi kerros, hitaampi ulkoseinä)',
+  'surface.smooth': 'Sileä',
+  'surface.fuzzyLight': 'Hienokarhea (0,1 mm)',
+  'surface.fuzzy': 'Karhea (0,2 mm)',
+  'surface.fuzzyHeavy': 'Karkea (0,3 mm)',
+};
+
+/** Short labels for options shown as a row of buttons; the full label is the tooltip. */
+export const SEGMENT_LABELS: Record<string, string> = {
+  'quality.fine': 'Hieno',
+  'surface.fuzzyLight': 'Hieno',
+  'surface.fuzzy': 'Karhea',
+  'surface.fuzzyHeavy': 'Karkea',
+};
+
+export const MENU = {
+  file: 'Tiedosto',
+  newBox: 'Uusi',
+  open: 'Avaa kirjastosta…',
+  openFile: 'Avaa tiedostosta…',
+  save: 'Tallenna kirjastoon',
+  saveFile: 'Tallenna tiedostoon…',
+  shareLink: 'Kopioi jakolinkki',
+  edit: 'Muokkaa',
+  undo: 'Kumoa',
+  redo: 'Tee uudelleen',
+  export3mf: 'Vie 3MF Bambu Studioon',
+  exportStl: 'Vie STL',
+  view: 'Näytä',
+  dimensions: 'Mitat',
+  closed: 'Suljettuna',
+  wireframe: 'Rautalanka',
+  viewIso: 'Viisto',
+  viewFront: 'Edestä',
+  viewSide: 'Sivulta',
+  viewTop: 'Ylhäältä',
+  zoomIn: 'Lähennä',
+  zoomOut: 'Loitonna',
+  fit: 'Sovita',
+  fitTitle: 'Sovita koko malli näkymään',
+  settings: 'Asetukset',
+  printer: 'Tulostin…',
+  filaments: 'Filamentit…',
+  defaults: 'Oletukset…',
+  library: 'Kirjasto…',
+};
+
+export const FILAMENTS = {
+  packsHeading: 'Valmistajat',
+  packsIntro: 'Avaa valmistaja ja ruksaa filamentit, jotka haluat materiaalivalikkoon.',
+  packCount: (chosen: number, total: number): string => `${chosen} / ${total} valittu`,
+  selectAll: 'Valitse kaikki',
+  selectNone: 'Tyhjennä',
+  pricesHeading: 'Hinnat',
+  none: 'Yhtään filamenttia ei ole valittu. Ruksaa filamentteja yllä tai lisää oma filamentti.',
+  customHeading: 'Omat filamentit',
+  customIntro:
+    'Lisää filamentti, jota valmistajien listoissa ei ole. Arvot lähtevät Bambu Studion yleisestä profiilista, ja 3MF-vienti käyttää samaa profiilia näillä arvoilla.',
+  add: 'Lisää oma filamentti…',
+  edit: 'Muokkaa',
+  name: 'Nimi',
+  namePlaceholder: 'esim. Sunlu PLA+',
+  base: 'Tyyppi',
+  price: 'Hinta (€/kg)',
+  density: 'Tiheys (g/cm³)',
+  nozzleTemp: 'Suuttimen lämpötila (°C)',
+  bedTemp: 'Alustan lämpötila (°C)',
+  finish: 'Pinta',
+  finishes: { glossy: 'Kiiltävä', silk: 'Silkki', normal: 'Tavallinen', matte: 'Matta', translucent: 'Läpikuultava' },
+  colors: 'Värit',
+  addColor: 'Lisää väri',
+  removeColor: (hex: string): string => `Poista väri ${hex}`,
+  colorHelp: 'Lisää väri värivalitsimesta. Napsauta väriä poistaaksesi sen.',
+  save: 'Tallenna filamentti',
+  cancel: 'Peruuta',
+  remove: 'Poista',
+  confirmRemove: (name: string): string => `Poistetaanko oma filamentti "${name}"?`,
+  unknown: (id: string): string => `Tuntematon filamentti (${id})`,
+};
+
+export const LIBRARY = {
+  title: 'Kirjasto',
+  namePlaceholder: 'Nimetön kotelo',
+  nameLabel: 'Kotelon nimi',
+  /** Name given to a box that is saved without one. */
+  defaultName: (size: string): string => `Kotelo ${size}`,
+  openFile: 'Avaa tiedostosta…',
+  search: 'Hae nimellä…',
+  noMatches: (text: string): string => `Ei osumia haulle "${text}".`,
+  ownHeading: 'Omat kotelot',
+  presetsHeading: 'Valmiit mallit',
+  presetsIntro: 'Valmis malli avautuu uutena kotelona, jota voi muokata vapaasti. Mitat ovat sisämittoja pienellä pelivaralla.',
+  select: 'Valitse samaan 3MF-tiedostoon',
+  exportSelected: (count: number): string => `Vie samaan 3MF-tiedostoon (${count})`,
+  exportFailed: 'Vienti epäonnistui.',
+  plateDone: (count: number, name: string): string => `Viety ${count} koteloa: ${name}`,
+  plateOverflow: (count: number, name: string): string =>
+    `Viety ${count} koteloa: ${name}. Kaikki eivät mahdu yhdelle alustalle; siirrä osa toiselle alustalle Bambu Studiossa.`,
+  plateSettings: (name: string): string => `Tulostusasetukset (filamentti, laatu, pinta) tulevat kotelosta ${name}.`,
+  close: 'Sulje',
+  loading: 'Luetaan kirjastoa…',
+  empty: 'Kirjasto on tyhjä. Tallenna kotelo valikosta Tiedosto → Tallenna kirjastoon, niin se ilmestyy tänne.',
+  failed: 'Kirjastoa ei voitu lukea. Tarkista kansio asetuksista.',
+  remove: 'Poista kirjastosta',
+  confirmRemove: (name: string): string => `Poistetaanko "${name}" kirjastosta? Tätä ei voi perua.`,
+  inFolder: (folder: string): string => `Kansio: ${folder}`,
+  inBrowser: 'Tallennettu tämän selaimen muistiin',
+  saved: (name: string): string => `Tallennettu kirjastoon: ${name}`,
+  saveFailed: 'Tallennus kirjastoon epäonnistui.',
+  noAccess: 'Kirjaston kansioon ei annettu lupaa, joten koteloa ei tallennettu.',
+  waitingAccess: 'Kirjaston kansio odottaa lupaa. Tallenna (Tiedosto → Tallenna kirjastoon), niin selain kysyy sitä.',
+  opened: (name: string): string => `Avattu: ${name}`,
+  nothingToUndo: 'Ei kumottavaa.',
+  nothingToRedo: 'Ei uudelleen tehtävää.',
+  settingsHeading: 'Kirjasto',
+  settingsIntro:
+    'Tallennetut kotelot näkyvät kirjastossa (Tiedosto → Avaa kirjastosta). Tallennuksen jälkeen avoimen kotelon muutokset tallentuvat itsestään.',
+  settingsFolder: 'Kotelot tallentuvat tähän kansioon, yksi JSON-tiedosto koteloa kohden.',
+  folderPathNote: 'Selain kertoo sivulle vain kansion nimen, ei koko polkua.',
+  settingsBrowser: 'Kotelot tallentuvat tämän selaimen muistiin. Ne eivät näy muissa selaimissa eivätkä tiedostoina.',
+  settingsUnsupported: 'Tämä selain ei voi tallentaa kansioon. Se onnistuu Chromessa ja Edgessä.',
+  chooseFolder: 'Valitse kansio…',
+  changeFolder: 'Vaihda kansio…',
+  useBrowser: 'Käytä selaimen muistia',
+  moveNote:
+    'Kun vaihdat paikkaa, kotelot kopioituvat uuteen paikkaan; vanhaan jäävät kopiot. Kansion voi myös siirtää tai kopioida itse ja valita sen täältä uudelleen.',
+  moved: (count: number): string => `Kirjaston paikka vaihdettu. Koteloita kopioitu: ${count}.`,
+};
+
+/** Names of the ready-made boxes. */
+export const PRESET_NAMES = {
+  cards: 'Korttipakka',
+  businessCards: 'Käyntikortit 85 × 55',
+  businessCards90: 'Käyntikortit 90 × 50',
+  aa: 'AA-paristot (8 kpl)',
+  aaa: 'AAA-paristot (8 kpl)',
+  sdCards: 'SD-kortit',
+  switchGames: 'Switch-pelikasetit (10 kpl)',
+  microSd: 'microSD-kortit',
+  pillWeek: 'Viikkodosetti',
+  bits: 'Ruuvauskärjet (18 kpl)',
+  picks: 'Plektrat',
+  dice: 'Nopat (6 kpl)',
+  cottonPads: 'Vanulaput (pyöreä)',
+  cottonSwabs: 'Vanupuikot',
+  tackle: 'Uistinrasia, 15 lokeroa',
+  pencils: 'Värikynät (12 kpl)',
+  organizer: 'Pienosalaatikko, 8 lokeroa',
+  grid1x1: 'Gridfinity-kokoinen rasia 1 × 1',
+  grid2x1: 'Gridfinity-kokoinen rasia 2 × 1',
+  grid2x2: 'Gridfinity-kokoinen rasia 2 × 2',
+  spool: 'Filamenttirulla 1 kg',
+};
+
+export const ABOUT = {
+  menu: 'Tietoja',
+  menuItem: 'Tietoja Bamb∞xista',
+  tipsItem: 'Näytä vinkit',
+  version: (version: string): string => `versio ${version}`,
+  description:
+    'Selaimessa toimiva työkalu 3D-tulostettavien koteloiden suunnitteluun. Kaikki laskenta tehdään omalla koneellasi.',
+  audience:
+    'Suunniteltu ensisijaisesti Bambu Labin tulostimille ja Bambu Studiolle: 3MF-tiedostossa on valmiit tulostusasetukset. STL-tiedosto käy mihin tahansa tulostimeen.',
+  privacy:
+    'Mallit, kirjasto ja asetukset pysyvät omalla koneellasi; niitä ei lähetetä minnekään. Sivu laskee nimettömästi kävijät sekä sen, montako kertaa koteloita viedään tai tallennetaan (Vercel Web Analytics). Evästeitä ei käytetä, eikä laskenta sisällä mitään kotelon sisällöstä.',
+  creditsHeading: 'Avoin lähdekoodi',
+  roles: {
+    three: '3D-esikatselu',
+    vite: 'kehitys- ja käännöstyökalu',
+    typescript: 'ohjelmointikieli',
+    vitest: 'testit',
+    eslint: 'koodin tarkistus',
+    bambu: 'Tulostin-, filamentti- ja väritiedot sekä 3MF-projektin asetuspohjat',
+  },
+  copyright: '© 2026 Joonas Wilska',
+  contact: 'contact@wilska.fi',
+  license: 'Lisenssi: GNU AGPL 3.0. Ohjelmaa saa käyttää, muokata ja jakaa samoin ehdoin.',
+  trademark:
+    'Bamb∞x on itsenäinen projekti, jolla ei ole yhteyttä Bambu Labiin eikä sen hyväksyntää. Bambu Lab ja Bambu Studio ovat Shenzhen Tuozhu Technology Co., Ltd:n tavaramerkkejä.',
+  source: 'Lähdekoodi',
+  sourceUrl: 'https://github.com/JoonasFI/bamboox',
+  feedback: 'Palaute ja vikailmoitukset',
+  feedbackUrl: 'https://github.com/JoonasFI/bamboox/issues',
+  close: 'Sulje',
+};
+
+export const WELCOME = {
+  title: 'Näin pääset alkuun',
+  tips: [
+    { lead: 'Muuta kokoa vetämällä.', text: 'Tartu kotelon vieressä näkyvään mittaan ja vedä sitä.' },
+    { lead: 'Aloita valmiista.', text: 'Kirjastossa on valmiita koteloita korteille, paristoille ja muulle pientavaralle.' },
+    { lead: 'Vie 3MF.', text: 'Tiedosto aukeaa Bambu Studiossa valmiine tulostusasetuksineen.' },
+  ],
+  done: 'Selvä',
+  presets: 'Näytä valmiit mallit',
+  close: 'Sulje vinkit',
+};
+
+export const SMALL_SCREEN = {
+  title: 'Tämä näyttö on liian pieni',
+  text: 'Kotelon suunnittelu tarvitsee tilaa 3D‑näkymälle ja säätimille. Avaa sivu tabletilla tai tietokoneella.',
+  carryOn: 'Jatka silti',
+};
+
+export const INFO = {
+  filament: 'Filamentti (arvio)',
+  filamentValue: (grams: string, metres: string): string => `${grams} g · ${metres} m`,
+  cost: 'Hinta (arvio)',
+  printTime: 'Tulostusaika (arvio)',
+  duration: (hours: number, minutes: number): string => (hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`),
+};
+
+export const WARNINGS = {
+  buildVolume: (model: string, volume: string): string =>
+    `Malli (${model} mm) ei mahdu tulostusalueelle ${volume} mm.`,
+  layerHeight: (height: string, nozzle: string): string =>
+    `Kerroskorkeus ${height} mm on liian suuri ${nozzle} mm:n suuttimelle (enintään 0,8 × suutin).`,
+  nozzleUnsupported: (material: string, nozzle: string): string =>
+    `${material} ei sovi ${nozzle} mm:n suuttimelle: Bambulla ei ole sille profiilia. Valitse suurempi suutin. 3MF-vienti ei ole käytössä tällä yhdistelmällä.`,
+  paramsAdjusted: 'Osa arvoista oli sallitun alueen ulkopuolella ja korjattiin.',
+};
+
+export const COLOR = {
+  label: 'Väri',
+  note: 'Näkyy esikatselussa ja 3MF-tiedostossa filamentin värinä.',
+};
+
+export const BOX = {
+  title: 'Kotelo',
+  sections: {
+    size: 'Mitat',
+    structure: 'Seinämät',
+    lid: 'Kansi',
+    fit: 'Sovitus ja napsautus',
+    dividers: 'Väliseinät',
+    dividersAdvanced: 'Väliseinien mitat',
+    print: 'Tulostus',
+    printAdvanced: 'Kerros ja filamentti',
+  },
+  params: {
+    dimensionMode: 'Annetut mitat',
+    innerWidth: 'Leveys',
+    innerDepth: 'Syvyys',
+    innerHeight: 'Korkeus',
+    cornerRadius: 'Kulman säde',
+    gridSnap: 'Tasamitat',
+    gridSize: 'Ruudukko',
+    wall: 'Seinämä',
+    floor: 'Pohja ja kansi',
+    stamp: '∞-merkki',
+    lid: 'Kansi',
+    flushLid: 'Tasainen ulkopinta',
+    fingerHole: 'Sormireikä',
+    fingerHoleDiameter: 'Reiän halkaisija',
+    lidHeight: 'Kannen korkeus',
+    lidHeadroom: 'Kannen sisätila',
+    edgeRadius: 'Reunan pyöristys',
+    seamGap: 'Sauman leveys',
+    clearance: 'Välys',
+    snapDepth: 'Harjanne',
+    dividers: 'Väliseinät',
+    dividerFixed: 'Kiinteät',
+    dividerColumns: 'Sarakkeita',
+    dividerRows: 'Rivejä',
+    dividerColumnSplits: 'Sarakkeiden jako',
+    dividerRowSplits: 'Rivien jako',
+    dividerGridSnap: 'Tasamitat',
+    dividerGridSize: 'Ruudukko',
+    dividerWall: 'Väliseinän paksuus',
+    dividerHeight: 'Väliseinän korkeus',
+    dividerClearance: 'Väliseinän välys',
+    material: 'Materiaali',
+    quality: 'Laatu',
+    surface: 'Pinta',
+    layerHeight: 'Kerroskorkeus',
+    filamentDensity: 'Tiheys',
+    filamentPrice: 'Hinta',
+  },
+  help: {
+    gridSnap: 'Ulkomitat pyöristyvät ylös ruudukkoon, jotta kotelot sopivat vierekkäin ja päällekkäin.',
+    flushLid: 'Kansi on yhtä leveä kuin runko, ja rungon yläosassa on sisennys kannelle.',
+    fingerHole: 'Pyöreä reikä kannen keskellä, josta kannen saa vedettyä auki. Reunoissa on pieni viiste.',
+    stamp: 'Pieni kohokuvioitu äärettömyysmerkki kannen sisäpinnassa (kannettomassa rasiassa pohjassa).',
+    lidHeight: '0 = matalin mahdollinen.',
+    lidHeadroom: 'Runko jää tämän verran matalammaksi ja kansi korkeammaksi, jolloin sisältö nousee rungon reunan yli. Suljetun kotelon koko ei muutu.',
+    clearance: 'Rako kannen ja rungon välissä. Kasvata, jos kansi on tiukka.',
+    snapDepth: 'Kannen sisäpinnan harjanne, joka napsahtaa rungon uraan.',
+    dividers: 'Väliseinät tulostuvat yhtenä irtokappaleena, joka lasketaan rungon sisään. Seinää voi siirtää raahaamalla sen kahvaa esikatselussa.',
+    unevenCompartments: 'Lokerot ovat erikokoisia.',
+    evenOut: 'Tasaa',
+    dividerGridSnap: 'Raahattu seinä asettuu niin, että sen viereinen lokero on ruudukon monikerta.',
+    dividerFixed: 'Seinät ovat osa runkoa eivätkä irtokappale, joten pienet osat eivät liu’u niiden ali.',
+    dividerHeight: '0 = sisätilan korkuinen.',
+    dividerClearance: 'Rako väliseinien ja rungon seinän välissä. Kasvata, jos kappale ei mahdu sisään.',
+  },
+  view: {
+    print: 'Tulostusasettelu',
+    closed: 'Suljettuna',
+    label: 'Näkymä',
+  },
+  summary: {
+    closed: 'Ulkomitat suljettuna',
+    open: 'Ulkomitat',
+    capacity: 'Tilavuus',
+    filament: 'Filamentti ~',
+    cost: 'Hinta ~',
+    time: 'Aika ~',
+    details: 'Tarkat tiedot',
+    fieldNotices: (count: number): string =>
+      count === 1 ? '1 huomio asetuksissa' : `${count} huomiota asetuksissa`,
+    sizeNote: (inner: string, outer: string): string => `Sisätila ${inner} · ulkomitat ${outer} mm`,
+    recommended: (value: string, detail: string): string => `Suositus ${value} mm (${detail})`,
+    apply: 'Käytä',
+  },
+  info: {
+    sizes: 'Mitat',
+    structure: 'Rakenne',
+    printing: 'Tulostus',
+    inner: 'Sisätila',
+    requested: (size: string): string => `pyydetty ${size}`,
+    closed: 'Suljettuna',
+    outer: 'Ulkomitat',
+    body: 'Runko',
+    lid: 'Kansi',
+    plate: 'Tulostusala',
+    capacity: 'Sisätilavuus',
+    bodyWall: 'Rungon seinämä',
+    recommendedWall: 'Suositus: seinämä',
+    recommendedFloor: 'Suositus: pohja ja kansi',
+    lines: (count: number): string => `${count} viivaa`,
+    layers: (count: number): string => `${count} kerrosta`,
+    useRecommended: 'Käytä suositeltuja paksuuksia',
+    snap: 'Napsautus',
+    sides: (count: number): string => `${count} sivulla`,
+    groove: 'Uran syvyys',
+    strain: 'Helman venymä',
+    dividers: 'Väliseinät',
+    divider: 'Väliseinäkappale',
+    compartments: 'Lokerot',
+    compartmentCount: (columns: number, rows: number): string => `${columns} × ${rows} = ${columns * rows} kpl`,
+    compartmentSize: 'Lokeron sisämitat',
+  },
+  warnings: {
+    noSnap: 'Sivut ovat liian lyhyet napsautusharjanteelle, joten kansi pysyy vain kitkalla.',
+    snapOnTwo: 'Napsautusharjanne mahtuu vain kahdelle sivulle.',
+    looseSnap: 'Harjanne ei ylety välyksen yli, joten kansi ei napsahda. Suurenna harjannetta tai pienennä välystä.',
+    catchReduced: (built: string): string =>
+      `Seinämä on liian ohut pyydetylle harjanteelle, joten harjanne on ${built} mm. Paksumpi seinämä sallii syvemmän uran.`,
+    highStrain: (strain: string, limit: string, material: string): string =>
+      `Kannen helma venyy napsautuksessa ${strain} %, mikä on ${material}-muoville paljon (suositus alle ${limit} %). Pienennä harjannetta, lisää välystä tai korota kantta.`,
+    smallCompartment: (size: string): string =>
+      `Lokerosta tulee vain ${size} mm leveä. Vähennä lokeroita tai ohenna väliseinää.`,
+    holeReduced: (built: string): string => `Kansi on niin pieni, että reiästä tulee ${built} mm.`,
+    holeOmitted: 'Kansi on liian pieni sormireiälle, joten reikää ei tehdä.',
+    thinWall: (wall: string, width: string): string =>
+      `Seinämä ${wall} mm on alle kahden viivan levyinen (${width} mm), joten siitä tulee hauras.`,
+  },
+  partNames: { body: 'runko', lid: 'kansi', divider: 'valiseinat' },
+  dividerNote: (columns: number, rows: number, size: string): string => `${columns * rows} lokeroa, kukin noin ${size} mm`,
+  dividerNoteUneven: (columns: number, rows: number, size: string): string => `${columns * rows} lokeroa, kapein ${size} mm`,
+  hint3mf:
+    '3MF avautuu Bambu Studiossa valmiilla asetuksilla: tulostin, suutin, levy, materiaali ja kerroskorkeus. Runko ja kansi ovat erillisiä kappaleita. Tarkista filamentti ennen tulostusta.',
+  fuzzyHint: (extra: string): string =>
+    `Karhea pinta tehdään viipaloinnissa, joten se näkyy vasta Bambu Studiossa. Välystä ja harjannetta on kasvatettu ${extra} mm, jotta kansi sopii karhean kaulan päälle.`,
+  fuzzyStl: 'Karhea pinta ja laatuasetukset sisältyvät vain 3MF-vientiin, eivät STL-tiedostoon.',
+  exportHint:
+    'Runko ja kansi tulostetaan vierekkäin, kansi ylösalaisin, ja väliseinät niiden edessä. Tukia ei tarvita. Kokeile välystä pienellä kotelolla ennen isoa tulostusta.',
+};
+
+export const SETTINGS = {
+  language: 'Kieli',
+  button: 'Asetukset',
+  title: 'Asetukset',
+  printerHeading: 'Tulostin',
+  printer: 'Malli',
+  nozzle: 'Suutin (mm)',
+  plate: 'Tulostuslevy',
+  plates: {
+    'Textured PEI Plate': 'Teksturoitu PEI',
+    'High Temp Plate': 'Sileä PEI / High Temp',
+    'Engineering Plate': 'Engineering',
+    'Supertack Plate': 'Cool Plate SuperTack',
+  },
+  yes: 'kyllä',
+  no: 'ei',
+  defaultsHeading: 'Oletukset',
+  defaultsIntro:
+    'Uusi kotelo alkaa näistä arvoista. Koko ja kannen korkeus eivät tallennu, vaan uusi kotelo alkaa aina perusmitoista.',
+  defaultsNone: 'Ei omia oletuksia: uusi kotelo käyttää sovelluksen perusarvoja.',
+  defaultsSave: 'Tallenna nykyisen kotelon arvot oletuksiksi',
+  defaultsReset: 'Palauta perusarvot',
+  buildVolume: 'Tulostusalue (mm)',
+  buildAxes: ['Leveys X', 'Syvyys Y', 'Korkeus Z'],
+  storageNoteAll: 'Asetukset tallentuvat tähän selaimeen. Ne eivät sisälly mallitiedostoihin.',
+  pricesHeading: 'Filamentit',
+  pricesIntro:
+    'Kirjaa tähän oma ostohintasi kilolta. Hinta-arvio käyttää näitä hintoja; tyhjä tai listahintaa vastaava arvo palauttaa listahinnan.',
+  columnFilament: 'Filamentti',
+  columnPrice: 'Oma hinta (€/kg)',
+  columnList: 'Listahinta',
+  reset: 'Palauta',
+  close: 'Sulje',
+};
+
+export const DESIGN = {
+  newBox: 'Uusi',
+  newBoxDone: 'Uusi kotelo oletusarvoilla.',
+  save: 'Tallenna',
+  load: 'Lataa',
+  saved: (name: string): string => `Tallennettu: ${name}`,
+  loaded: (name: string): string => `Ladattu: ${name}`,
+  loadedAdjusted: (name: string): string => `Ladattu: ${name}. Osa arvoista korjattiin sallitulle alueelle.`,
+  invalid: (name: string): string => `${name} ei ole tämän sovelluksen tallennus.`,
+  linkCopied: 'Jakolinkki kopioitu leikepöydälle.',
+  linkPrompt: 'Kopioi jakolinkki:',
+  linkOpened: 'Avattu jakolinkistä. Tallenna kirjastoon, jos haluat säilyttää sen.',
+};
+
+export const EXPORT = {
+  button: 'STL',
+  buttonTitle: 'Vie STL-tiedostona',
+  button3mf: 'Vie 3MF',
+  button3mfTitle: 'Vie Bambu Studion projektina',
+  working3mf: 'Luodaan 3MF-projektia…',
+  working: 'Luodaan STL-tiedostoa…',
+  done: (name: string, triangles: string, megabytes: string): string =>
+    `Tallennettu: ${name} (${triangles} kolmiota, ${megabytes} Mt)`,
+  failed: 'Vienti epäonnistui.',
+  unsupported3mf: '3MF-vienti ei onnistu: materiaalille ei ole profiilia tällä suuttimella.',
+};

@@ -1,0 +1,2150 @@
+/* Bamb∞x: layout, panel controls, menu bar and dialogs. */
+
+:root {
+  --sidebar-width: 360px;
+  --topbar-height: 38px;
+
+  --bg: #16171a;
+  --surface: #1e2024;
+  --card: #25272c;
+  --card-border: rgba(255, 255, 255, 0.09);
+  --control: rgba(12, 13, 15, 0.5);
+  --control-border: #3a3e46;
+  --control-hover: #4a4f59;
+
+  --text: #e4e6ea;
+  --text-dim: #9aa1ac;
+  --text-faint: #6f7682;
+
+  --accent: #4f8cff;
+  --accent-strong: #6aa0ff;
+  --accent-soft: rgba(79, 140, 255, 0.16);
+  --warn: #ffb37a;
+  --warn-soft: rgba(255, 150, 80, 0.13);
+
+  /* Frosted glass over the 3D scene. */
+  --glass: rgba(40, 43, 50, 0.52);
+  --glass-border: rgba(255, 255, 255, 0.09);
+
+  --radius: 8px;
+  --radius-small: 6px;
+  --row: 30px;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout ---------- */
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+}
+
+#viewport {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+#viewport canvas {
+  display: block;
+}
+
+/* The sidebar has no surface of its own: its cards float over the preview as
+   separate panes of frosted glass, and the scene carries on between and behind
+   them. The preview shifts its picture so the model stays centred in the uncovered
+   part (see PreviewScene.setRightInset). */
+#sidebar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+#panel-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* Rounded so cards scrolling out of view are clipped to the same shape. */
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3e46 transparent;
+}
+
+#panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- Top bar and menus ---------- */
+
+#topbar {
+  flex: none;
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  background: var(--surface);
+  border-bottom: 1px solid #0d0e10;
+  position: relative;
+  z-index: 20;
+}
+
+#app-name {
+  padding: 0 12px 0 4px;
+  font-size: 14px;
+}
+
+/* The name as a logo: geometric capitals, the infinity sign as tall as the letters. */
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-family: Futura, 'Avenir Next', 'Century Gothic', 'Trebuchet MS', var(--font, sans-serif);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wordmark svg {
+  /* Cap height of the letters; the width follows from the viewBox. */
+  height: 0.74em;
+  width: auto;
+  margin: 0 0.08em 0 0.03em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+#menubar {
+  display: flex;
+  align-items: center;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu-trigger {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  cursor: default;
+}
+
+.menu-trigger:hover,
+.menu-trigger[aria-expanded='true'] {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.menu-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 230px;
+  width: max-content;
+  padding: 5px;
+  background: #2a2c32;
+  border: 1px solid #40444d;
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.menu-item {
+  width: 100%;
+  height: 28px;
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px 0 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  text-align: left;
+  cursor: default;
+}
+
+.menu-item:hover,
+.menu-item:focus-visible {
+  background: var(--accent);
+  color: #fff;
+  outline: none;
+}
+
+.menu-check {
+  text-align: center;
+}
+
+.menu-label {
+  white-space: nowrap;
+}
+
+.menu-item[aria-checked='true'] .menu-check::before {
+  content: '✓';
+}
+
+.menu-shortcut {
+  padding-left: 24px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-item:hover .menu-shortcut,
+.menu-item:focus-visible .menu-shortcut {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.menu-separator {
+  height: 1px;
+  margin: 5px 6px;
+  background: #40444d;
+}
+
+#app-status {
+  margin-left: auto;
+  padding: 0 6px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Preview overlay ---------- */
+
+#view-switch {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1;
+}
+
+#view-switch .segmented {
+  background: rgba(30, 32, 36, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+/* Here the labels set the width; nothing is cut short. */
+#view-switch .segmented label {
+  flex: none;
+}
+
+#view-switch .segmented span {
+  padding: 4px 12px;
+  overflow: visible;
+}
+
+/* Zoom buttons: at the right end of the uncovered part of the preview. */
+#zoom-controls {
+  position: absolute;
+  right: calc(var(--sidebar-width) + 12px);
+  bottom: 12px;
+  z-index: 1;
+}
+
+.button-group {
+  display: flex;
+  padding: 2px;
+  background: rgba(30, 32, 36, 0.92);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+}
+
+.button-group button {
+  min-width: 30px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.button-group button:hover {
+  background: #3d424c;
+  color: #fff;
+}
+
+/* ---------- Cards and fields ---------- */
+
+.card {
+  background: var(--glass);
+  /* The picture behind is dimmed as well as blurred, so the text stays readable
+     even when a white model passes behind the glass. */
+  -webkit-backdrop-filter: blur(22px) saturate(140%) brightness(0.62);
+  backdrop-filter: blur(22px) saturate(140%) brightness(0.62);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+
+.card > h2,
+.card > summary {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  min-height: var(--row);
+  padding: 2px 0;
+}
+
+.field-label {
+  color: var(--text-dim);
+  line-height: 1.25;
+}
+
+/* A choice with many options gets the full width, under its label. */
+.field-wide {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 4px;
+  padding-bottom: 4px;
+}
+
+/* A switch sits at the right edge, next to its label. */
+.field-boolean {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.field-boolean .field-label {
+  color: var(--text);
+}
+
+.field-help,
+.field-message,
+.color-host {
+  grid-column: 1 / -1;
+}
+
+.field-help {
+  margin: 0 0 4px;
+  color: var(--text-faint);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.field-message {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 2px 0 6px;
+  padding: 6px 8px;
+  border-radius: var(--radius-small);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.field-message span {
+  flex: 1;
+}
+
+.field-message.warning {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.field-message.hint {
+  background: var(--accent-soft);
+  color: #b9d1ff;
+}
+
+.field-message button {
+  flex: none;
+  padding: 2px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.field-message button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.section-note {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--card-border);
+  color: var(--text-dim);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fine-tuning behind a disclosure. */
+.advanced {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--card-border);
+}
+
+.advanced > summary,
+#details > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.advanced > summary {
+  color: var(--text-dim);
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.advanced[open] > summary {
+  margin-bottom: 6px;
+}
+
+.advanced > summary::-webkit-details-marker,
+#details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.advanced > summary::before,
+#details > summary::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.12s ease;
+  margin: 0 3px 0 2px;
+}
+
+.advanced[open] > summary::before,
+#details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.advanced > summary:hover {
+  color: var(--text);
+}
+
+/* ---------- Controls ---------- */
+
+.number {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px;
+  align-items: center;
+  gap: 10px;
+}
+
+.number input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.number input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--fill, 0%), #3a3e46 var(--fill, 0%));
+}
+
+.number input[type='range']::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #3a3e46;
+}
+
+.number input[type='range']::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.number input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: #f2f4f7;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.number input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #f2f4f7;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.number input[type='range']:hover::-webkit-slider-thumb {
+  background: #fff;
+}
+
+.number-box {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 8px;
+  background: var(--control);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+}
+
+.number-box:hover {
+  border-color: var(--control-hover);
+}
+
+.number-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.number-box input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.number-box .unit {
+  flex: none;
+  margin-left: 4px;
+  color: var(--text-faint);
+  font-size: 11.5px;
+}
+
+.has-warning .number-box {
+  border-color: rgba(255, 150, 80, 0.6);
+}
+
+.segmented {
+  display: flex;
+  padding: 2px;
+  background: var(--control);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+}
+
+.segmented label {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+}
+
+.segmented input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segmented span {
+  display: block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: var(--text-dim);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.segmented label:hover span {
+  color: var(--text);
+}
+
+.segmented input:checked + span {
+  background: #3d424c;
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.segmented input:focus-visible + span {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 1px;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  width: 34px;
+  height: 20px;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.switch-track {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #454a54;
+  transition: background 0.12s ease;
+}
+
+.switch-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f2f4f7;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: transform 0.12s ease;
+}
+
+.switch input:checked + .switch-track {
+  background: var(--accent);
+}
+
+.switch input:checked + .switch-track::after {
+  transform: translateX(14px);
+}
+
+.switch input:focus-visible + .switch-track {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.select {
+  width: 100%;
+  height: 28px;
+  padding: 0 28px 0 8px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+  appearance: none;
+  background: var(--control)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aa1ac' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 7px center;
+  cursor: pointer;
+}
+
+.select:hover {
+  border-color: var(--control-hover);
+}
+
+/* ---------- Filament colours ---------- */
+
+.color-host {
+  margin-top: 8px;
+  /* Room between the swatches and the settings that follow. */
+  margin-bottom: 12px;
+}
+
+.color-name {
+  margin: 0 0 6px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.swatch {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.swatch:hover {
+  transform: scale(1.15);
+}
+
+.swatch[aria-pressed='true'] {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+/* ---------- Details ---------- */
+
+#details > summary {
+  margin: 0;
+}
+
+#details[open] > summary {
+  margin-bottom: 10px;
+}
+
+#info h3 {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+/* Labels take the room that is left and may wrap; values stay on one line. */
+#info dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 12px;
+  margin: 0 0 12px;
+}
+
+#info dt {
+  color: var(--text-dim);
+}
+
+#info dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A small remark under a value, e.g. the requested size or a layer count. */
+#info dd.note {
+  grid-column: 1 / -1;
+  margin-top: -3px;
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+#export-hint {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--card-border);
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* ---------- Summary and export ---------- */
+
+/* The summary is a pane of its own, a touch darker so it reads as the footer. */
+#summary {
+  flex: none;
+  padding: 12px;
+  /* Darker glass than the cards, but still see-through. */
+  background: rgba(8, 9, 12, 0.42);
+  -webkit-backdrop-filter: blur(22px) saturate(140%) brightness(0.4);
+  backdrop-filter: blur(22px) saturate(140%) brightness(0.4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+}
+
+#notices:not(:empty) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.notice {
+  margin: 0;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.notice-link {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.stat-size {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 8px;
+}
+
+.stat-size span {
+  color: var(--text-faint);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stat-size strong {
+  font-size: 17px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.stat-row dt {
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.stat-row dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#export {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+#export button {
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#export button:hover {
+  border-color: var(--control-hover);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+#export button.primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: #fff;
+}
+
+#export button.primary:hover {
+  background: var(--accent-strong);
+}
+
+#export button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+#export-status {
+  margin: 8px 0 0;
+  color: var(--text-dim);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+#export-status:empty {
+  display: none;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 760px) {
+  #workspace {
+    flex-direction: column;
+  }
+  #viewport {
+    flex: none;
+    height: 42%;
+  }
+  #zoom-controls {
+    right: 12px;
+  }
+  /* Stacked layout: the panel sits below the preview and covers nothing. */
+  #sidebar {
+    position: static;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    background: var(--surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Entrance ---------- */
+
+/* The page opens in steps: the 3D scene fades in first, then the top bar, then the
+   cards one after another, and last the small controls over the scene. `booting` is
+   on the page from the start and hides everything; the app swaps it for `entering`
+   once the first box is drawn and takes that off again when the steps are done, so
+   cards made later appear at once. Each glass pane is animated by itself: fading a
+   parent would switch off the blur behind its children. */
+html.booting #viewport canvas,
+html.booting #topbar,
+html.booting .card,
+html.booting #summary,
+html.booting #view-switch,
+html.booting #zoom-controls {
+  opacity: 0;
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes enter-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+html.entering #viewport canvas {
+  animation: enter-fade 900ms ease-out backwards;
+}
+
+html.entering #topbar {
+  animation: enter-drop 500ms cubic-bezier(0.2, 0.7, 0.2, 1) 250ms backwards;
+}
+
+html.entering .card,
+html.entering #summary {
+  animation: enter-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(420ms + var(--enter-step, 0) * 70ms);
+}
+
+html.entering #panel > .card:nth-child(2) {
+  --enter-step: 1;
+}
+html.entering #panel > .card:nth-child(3) {
+  --enter-step: 2;
+}
+html.entering #panel > .card:nth-child(4) {
+  --enter-step: 3;
+}
+html.entering #panel > .card:nth-child(n + 5) {
+  --enter-step: 4;
+}
+html.entering #details {
+  --enter-step: 5;
+}
+html.entering #summary {
+  --enter-step: 3;
+}
+
+html.entering #view-switch,
+html.entering #zoom-controls {
+  animation: enter-fade 500ms ease-out 800ms backwards;
+}
+
+/* ---------- Settings dialog ---------- */
+
+#settings,
+#about {
+  width: min(520px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  /* Frosted glass: the scene shows through, blurred. */
+  background: rgba(38, 40, 46, 0.58);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  color: var(--text);
+  font: 13px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+#settings::backdrop,
+#about::backdrop {
+  /* Light dimming only, so there is something behind the glass to blur. */
+  background: rgba(0, 0, 0, 0.28);
+}
+
+#settings h2,
+#about h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+#settings h3 {
+  margin: 0 0 4px;
+  font-size: 13px;
+}
+
+#settings .settings-intro,
+#settings .settings-note {
+  margin: 0 0 10px;
+  color: var(--text-dim);
+}
+
+#settings table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+#settings th {
+  padding: 4px 6px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-dim);
+  border-bottom: 1px solid #3d4149;
+}
+
+#settings td {
+  padding: 5px 6px;
+  border-bottom: 1px solid #2f3238;
+}
+
+#settings input[type='number'] {
+  width: 90px;
+  padding: 4px 6px;
+  border: 1px solid #3d4149;
+  border-radius: 4px;
+  background: rgba(10, 11, 13, 0.45);
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+#settings input.overridden {
+  border-color: var(--accent);
+}
+
+#settings .list-price {
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+#settings button {
+  padding: 4px 10px;
+  border: 1px solid #3d4149;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+#settings button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+#settings button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+
+#settings .settings-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+#settings select {
+  width: 90px;
+  padding: 4px 28px 4px 8px;
+  border: 1px solid #3d4149;
+  border-radius: 4px;
+  /* Own arrow, as far from the right edge as the text is from the left (8px): the
+     stroke starts 1px inside its image, hence 7px. The native arrow hugs the border. */
+  appearance: none;
+  background: rgba(10, 11, 13, 0.45)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d5d8de' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 7px center;
+  color: var(--text);
+  font: inherit;
+}
+
+#settings .settings-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #3d4149;
+}
+
+#settings button.settings-tab {
+  padding: 7px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  margin-bottom: -1px;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+#settings button.settings-tab:hover {
+  color: var(--text);
+}
+
+#settings button.settings-tab[aria-selected='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+#settings .settings-panel {
+  min-height: 250px;
+}
+
+#settings .settings-panel[hidden] {
+  display: none;
+}
+
+#settings select.wide {
+  width: 190px;
+}
+
+#settings .settings-defaults {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 16px;
+}
+
+#settings .settings-defaults li {
+  padding: 3px 0;
+  break-inside: avoid;
+}
+
+#settings .settings-defaults li.empty {
+  color: var(--text-dim);
+  column-span: all;
+}
+
+#settings .settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#settings .settings-actions button {
+  padding: 6px 12px;
+}
+
+/* ---------- About dialog ---------- */
+
+#about {
+  width: min(460px, calc(100vw - 32px));
+}
+
+#about p {
+  margin: 0 0 14px;
+  color: var(--text-dim);
+}
+
+#about h3 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+#about a {
+  color: #9dc0ff;
+  text-decoration: none;
+}
+
+#about a:hover {
+  text-decoration: underline;
+}
+
+.about-version {
+  color: var(--text-faint);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.about-credits {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.about-credits li {
+  display: grid;
+  grid-template-columns: 96px 78px minmax(0, 1fr);
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.about-license {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.about-role {
+  color: var(--text-dim);
+}
+
+/* Footer: the maker on the left and the contact on the right. The last row of the
+   list above already ends in a rule, so the footer draws none of its own. */
+#about .about-footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+#about .about-copyright {
+  color: var(--text);
+  font-weight: 600;
+}
+
+#about .about-license-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+
+/* ---------- Design name ---------- */
+
+#design-name {
+  flex: 0 1 220px;
+  min-width: 80px;
+  margin-left: 14px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-small);
+  /* A field, not a menu: a filled box sets it apart from the menu titles beside it. */
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+#design-name::placeholder {
+  color: var(--text-faint);
+  font-weight: 400;
+}
+
+#design-name:hover {
+  border-color: var(--control-border);
+}
+
+#design-name:focus {
+  border-color: var(--accent);
+  background: var(--control);
+  outline: none;
+}
+
+/* ---------- Library ---------- */
+
+#library {
+  width: min(1040px, calc(100vw - 48px));
+  height: min(760px, calc(100vh - 48px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(30, 32, 37, 0.62);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  color: var(--text);
+  font: 13px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+#library[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+#library::backdrop {
+  background: rgba(0, 0, 0, 0.32);
+}
+
+#library header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+#library h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.library-location {
+  margin: 2px 0 0;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.library-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.library-actions button {
+  padding: 6px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+  background: var(--control);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.library-actions button:hover {
+  border-color: var(--control-hover);
+}
+
+.library-status {
+  margin: 0;
+  padding: 0 20px;
+  color: var(--text-dim);
+}
+
+.library-status:not(:empty) {
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.library-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 18px 20px 22px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  align-content: start;
+  gap: 14px;
+}
+
+.library-card {
+  position: relative;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.045);
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.library-card:hover,
+.library-card:focus-within {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.library-card.current {
+  border-color: var(--accent);
+}
+
+.library-open {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 10px 12px 12px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.library-open img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 8px;
+}
+
+.library-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-size {
+  color: var(--text-dim);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.library-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.library-card:hover .library-remove,
+.library-remove:focus-visible {
+  opacity: 1;
+}
+
+.library-remove:hover {
+  background: rgba(200, 60, 50, 0.75);
+  color: #fff;
+}
+
+@media (hover: none) {
+  .library-remove {
+    opacity: 1;
+  }
+}
+
+/* ---------- Dialog close button ---------- */
+
+#settings .dialog-close,
+#about .dialog-close,
+#library .dialog-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#settings .dialog-close:hover,
+#about .dialog-close:hover,
+#library .dialog-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+/* Room for the cross beside the library's own header button. */
+#library header {
+  padding-right: 52px;
+}
+
+/* ---------- Settings: filaments ---------- */
+
+#settings .settings-panel {
+  max-height: min(60vh, 560px);
+  overflow-y: auto;
+  /* Room for the focus ring and the scroll bar. */
+  padding: 2px 6px 2px 2px;
+  margin-right: -6px;
+}
+
+#settings .settings-panel h3 {
+  margin: 22px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+#settings .settings-panel h3:first-child {
+  margin-top: 4px;
+}
+
+#settings .pack-list,
+#settings .custom-list {
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-small);
+  background: rgba(0, 0, 0, 0.16);
+}
+
+#settings .custom-list:empty {
+  display: none;
+}
+
+#settings .pack + .pack,
+#settings .custom-list li + li {
+  border-top: 1px solid var(--glass-border);
+}
+
+#settings .pack > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+#settings .pack > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A small arrow that turns when the group opens. */
+#settings .pack > summary::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--text-dim);
+  border-bottom: 1.5px solid var(--text-dim);
+  transform: rotate(-45deg);
+  transition: transform 0.12s;
+}
+
+#settings .pack[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+#settings .pack-count {
+  margin-left: auto;
+  color: var(--text-faint);
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+#settings .pack-tools {
+  display: flex;
+  gap: 6px;
+  padding: 0 12px 8px 26px;
+}
+
+#settings .pack-tools button {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+#settings .pack ul {
+  margin: 0;
+  padding: 0 12px 10px 26px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 16px;
+}
+
+#settings .pack li label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+#settings .pack input[type='checkbox'] {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#settings .custom-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 12px;
+}
+
+#settings .custom-dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+}
+
+#settings .custom-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#settings .custom-list + button {
+  margin-top: 8px;
+  padding: 6px 12px;
+}
+
+#settings .filament-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-small);
+  background: rgba(0, 0, 0, 0.16);
+}
+
+#settings .filament-form[hidden] {
+  display: none;
+}
+
+#settings .filament-form label,
+#settings .filament-colors {
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  align-items: center;
+  gap: 12px;
+}
+
+#settings .filament-form input[type='text'],
+#settings .filament-form input[type='number'],
+#settings .filament-form select {
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  background: var(--control);
+  color: var(--text);
+  font: inherit;
+}
+
+#settings .filament-form input[type='number'] {
+  text-align: right;
+}
+
+#settings .filament-form .swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+#settings .filament-form .swatch {
+  padding: 0;
+  border-radius: 50%;
+}
+
+#settings .filament-form .swatch:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+#settings .filament-form input[type='color'] {
+  width: 30px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+#settings .filament-form .settings-note {
+  margin: 0;
+  font-size: 12px;
+}
+
+#settings .filament-form .settings-actions {
+  margin-top: 4px;
+}
+
+#settings button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+#settings button.danger {
+  margin-left: auto;
+  color: #ff9a8f;
+}
+
+#settings button.danger:hover {
+  border-color: #ff9a8f;
+}
+
+/* A cross drawn from two lines: centred exactly, unlike the "×" glyph, whose
+   position depends on the font. */
+.cross {
+  position: relative;
+  font-size: 0;
+}
+
+.cross::before,
+.cross::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.cross::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.cross::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.library-remove.cross {
+  position: absolute;
+}
+
+#settings .dialog-close,
+#about .dialog-close,
+#library .dialog-close {
+  position: absolute;
+}
+
+/* The chosen library folder, shown like a path. */
+#settings .library-folder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-small);
+  background: rgba(0, 0, 0, 0.16);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+#settings .library-folder[hidden] {
+  display: none;
+}
+
+/* A small folder drawn in CSS. */
+#settings .library-folder::before {
+  content: '';
+  flex: none;
+  width: 15px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 -3px 0 -1px var(--accent);
+  clip-path: polygon(0 0, 45% 0, 55% 18%, 100% 18%, 100% 100%, 0 100%);
+}
+
+#about .about-privacy {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* ---------- Section switches and tick boxes ---------- */
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.card-head > h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* A switched-off section is just its title row. */
+.card-head:has(+ .card-body[hidden]) {
+  margin-bottom: 0;
+}
+
+.card-intro {
+  margin: -4px 0 8px;
+}
+
+.field-boolean {
+  display: block;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--row);
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ---------- Library sections and ticks ---------- */
+
+.library-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 20px 22px;
+}
+
+.library-body > h3 {
+  margin: 18px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.library-body .library-grid {
+  flex: none;
+  overflow: visible;
+  padding: 10px 0 0;
+}
+
+.library-body .library-status:not(:empty) {
+  padding: 18px 0;
+  text-align: left;
+}
+
+.library-intro {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.library-tick {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.library-tick input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.library-card:hover .library-tick,
+.library-card.selected .library-tick,
+.library-tick:focus-within {
+  opacity: 1;
+}
+
+.library-card.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.library-actions button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (hover: none) {
+  .library-tick {
+    opacity: 1;
+  }
+}
+
+/* The source link is part of the quiet licence line: same grey, only underlined. */
+#about .about-license-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#about .about-license-note a:hover {
+  color: var(--text-dim);
+}
+
+/* ---------- Library search ---------- */
+
+.library-search {
+  width: 200px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+  background: var(--control);
+  color: var(--text);
+  font: inherit;
+}
+
+.library-search::placeholder {
+  color: var(--text-faint);
+}
+
+.library-search:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.library-actions {
+  align-items: center;
+}
+
+/* ---------- First-visit tips ---------- */
+
+/* A glass card in the top left corner of the 3D view. It blocks nothing: the box
+   can be changed while the card is open. */
+#welcome {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  width: min(320px, calc(100% - 24px));
+  padding: 14px 16px 16px;
+  animation: enter-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+#welcome h2 {
+  margin: 0 28px 10px 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+#welcome ul {
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: var(--text-dim);
+}
+
+#welcome strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+#welcome .welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#welcome .welcome-actions button {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-small);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#welcome .welcome-actions button:hover {
+  border-color: var(--control-hover);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+#welcome .welcome-actions button.primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: #fff;
+}
+
+#welcome .welcome-actions button.primary:hover {
+  background: var(--accent-strong);
+}
+
+#welcome .welcome-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+#welcome .welcome-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+/* ---------- Small screen notice ---------- */
+
+/* On a phone the tool does not fit: the notice covers the page and says so. A
+   tablet upright (from about 700 px) and anything larger never sees it; a phone on
+   its side is wide enough but too low. */
+#small-screen {
+  display: none;
+}
+
+@media (max-width: 699px), (max-height: 419px) {
+  #small-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 32px;
+    text-align: center;
+    background: var(--bg);
+  }
+
+  #small-screen .wordmark {
+    margin-bottom: 14px;
+    font-size: 30px;
+  }
+
+  #small-screen h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 650;
+  }
+
+  #small-screen p {
+    margin: 0;
+    max-width: 320px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-dim);
+  }
+
+  #small-screen button {
+    margin-top: 10px;
+    height: 36px;
+    padding: 0 18px;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-small);
+    background: transparent;
+    color: var(--text-dim);
+    font-weight: 600;
+    cursor: pointer;
+  }
+}

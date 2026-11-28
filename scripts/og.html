@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- The picture shown when a link to the site is shared (public/og.png, 1200 × 630).
+     Open through the dev server and capture with headless Chrome; see docs/DESIGN.md. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <style>
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        background: radial-gradient(900px 600px at 78% 55%, #2b2f38 0%, #16171a 70%);
+        display: grid;
+        grid-template-columns: 500px 1fr;
+        align-items: center;
+      }
+      .text {
+        padding-left: 80px;
+      }
+      .wordmark {
+        font-size: 64px;
+        color: #f2f3f5;
+      }
+      .tagline {
+        margin: 34px 0 0;
+        font-size: 30px;
+        line-height: 1.3;
+        font-weight: 500;
+        color: #c9ced6;
+      }
+      .address {
+        margin: 40px 0 0;
+        font-size: 21px;
+        letter-spacing: 0.02em;
+        color: #8d95a1;
+      }
+      /* The renderer frames the model's bounding sphere, which leaves a wide box small
+         in its picture: the picture is larger than its column and its empty edges
+         run off the page. */
+      img {
+        position: absolute;
+        left: 380px;
+        top: -55px;
+        width: 900px;
+        height: 740px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="text">
+      <div id="mark"></div>
+      <p class="tagline">Snap-fit boxes,<br />sized to fit, ready to print.</p>
+      <p class="address">bamboox.wilska.fi</p>
+    </div>
+    <div></div>
+    <img id="picture" alt="" />
+    <script type="module">
+      import { generateBox } from '/src/box/geometry.ts';
+      import { DEFAULT_BOX_PARAMS, validateBoxParams } from '/src/box/params.ts';
+      import { PRESET_STYLE } from '/src/box/presets.ts';
+      import { renderThumbnail } from '/src/preview/thumbnail.ts';
+      import { createWordmark } from '/src/ui/wordmark.ts';
+
+      document.getElementById('mark').append(createWordmark());
+      const { params } = validateBoxParams({
+        ...DEFAULT_BOX_PARAMS,
+        ...PRESET_STYLE,
+        innerWidth: 96,
+        innerDepth: 64,
+        innerHeight: 30,
+        dividers: true,
+        dividerFixed: true,
+        dividerColumns: 3,
+        dividerRows: 2,
+      });
+      const picture = document.getElementById('picture');
+      picture.src = renderThumbnail(generateBox(params).mesh, {
+        color: '#F4A259',
+        roughness: 0.55,
+        width: 900,
+        height: 740,
+      });
+      document.title = 'ready';
+    </script>
+  </body>
+</html>
