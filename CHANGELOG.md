@@ -3,7 +3,7 @@
 What has changed in Bamb∞x, newest first. Versions follow the number shown in the
 About dialog.
 
-## Unreleased
+## 0.3.1 – 2026-11-28
 
 ### Changed
 - The snap is a little lighter by default: the catch is 0.45 mm deep instead of 0.5 mm, which a test print showed to be the better fit. Boxes saved in the library or to a file keep the depth they were saved with.
