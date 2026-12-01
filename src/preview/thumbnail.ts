@@ -40,7 +40,12 @@ function createStage(): Stage {
   const key = new THREE.DirectionalLight(0xffffff, 0.9);
   key.position.set(200, 400, 250);
   scene.add(key, new THREE.HemisphereLight(0xffffff, 0x30343a, 0.25));
-  const material = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0, side: THREE.DoubleSide });
+  const material = new THREE.MeshStandardMaterial({
+    roughness: 0.6,
+    metalness: 0,
+    side: THREE.DoubleSide,
+    vertexColors: true,
+  });
   // Z-up model → Y-up scene, as in the main preview.
   const holder = new THREE.Group();
   holder.rotation.x = -Math.PI / 2;

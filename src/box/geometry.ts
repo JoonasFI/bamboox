@@ -15,11 +15,13 @@
 // down (top face on the bed).
 
 import { aabbOf, type Aabb } from '../geometry/analysis';
-import type { MeshData } from '../geometry/mesh';
+import type { IndexRange, MeshData } from '../geometry/mesh';
 import { fuzzySkin } from '../printer/quality';
 import { barsArea, barsSize, dividerBars, extrudeBars, narrowestCompartment, placeWalls } from './divider';
 import type { BoxParams } from './params';
+import { engravedFace, type EngraveShape } from './engrave';
 import { infinityStamp, stampHalfSize, stampScale } from './stamp';
+import { CAP_HEIGHT, outlineText, placeText, textSize } from './text';
 
 /** Fewest and most segments per corner arc. */
 const MIN_CORNER_SEGMENTS = 12;
@@ -185,6 +187,10 @@ export interface BoxLayout {
   lidHeadroom: number;
   /** Whether the maker's mark was made; it is left out where there is no free, flat place for it. */
   stamp: boolean;
+  /** Whether the lid's text was made: false without a text, or when it does not fit. */
+  lidText: boolean;
+  /** Height of the text's capital letters, mm; 0 without text. */
+  lidTextCap: number;
   /** Outside size of the body, ridges included. */
   body: { width: number; depth: number; height: number };
   /** Outside size of the lid. */
@@ -279,7 +285,8 @@ function joinBuffers(a: PartBuffers, b: PartBuffers): PartBuffers {
   indices.set(a.indices, 0);
   const offset = a.positions.length / 3;
   for (let k = 0; k < b.indices.length; k++) indices[a.indices.length + k] = b.indices[k] + offset;
-  return { positions, indices, volume: a.volume + b.volume };
+  const shaded = a.shaded ?? (b.shaded ? { start: b.shaded.start + a.indices.length, count: b.shaded.count } : undefined);
+  return { positions, indices, volume: a.volume + b.volume, shaded };
 }
 
 /** Least inside height the body keeps when the lid has room of its own, mm. */
@@ -287,6 +294,28 @@ const MIN_RIM_INNER = 8;
 
 /** Flat face kept free around the maker's mark, mm. */
 const STAMP_MARGIN = 3;
+
+/** The lid's text keeps this far inside the cavity's outline, and this far from the finger hole, mm. */
+const TEXT_MARGIN = 1.5;
+/** How deep the text is sunk into the lid, mm: two layers. */
+const TEXT_DEPTH = 0.4;
+/** A shallower text than this is not worth making. */
+const MIN_TEXT_DEPTH = 0.2;
+/** The text is sized to the lid: at most this share of its width, and capitals this share of its depth. */
+const TEXT_WIDTH_SHARE = 0.85;
+const TEXT_CAP_SHARE = 0.28;
+/** Smallest em the text is made at, mm; below it the strokes are thinner than a printed line. */
+const MIN_TEXT_EM = 5;
+
+/** Whether a point is inside a rounded rectangle centred on the origin. */
+function insideRounded(x: number, y: number, halfX: number, halfY: number, radius: number): boolean {
+  const ax = Math.abs(x);
+  const ay = Math.abs(y);
+  if (ax > halfX || ay > halfY) return false;
+  const dx = ax - (halfX - radius);
+  const dy = ay - (halfY - radius);
+  return dx <= 0 || dy <= 0 || dx * dx + dy * dy <= radius * radius;
+}
 
 /** Lowest divider that is still made, mm. */
 const MIN_DIVIDER_HEIGHT = 2;
@@ -426,6 +455,32 @@ interface PartBuffers {
   positions: Float32Array;
   indices: Uint32Array;
   volume: number;
+  /** The run of indices the preview draws darker, if the part has one. */
+  shaded?: IndexRange;
+}
+
+/** Shapes sunk into the first face of a swept part (the lid's text). */
+interface Engraving {
+  /** Where the shapes are, in the part's own coordinates (before it is moved into place). */
+  shapes: EngraveShape[];
+  /** How deep they go, mm. */
+  depth: number;
+}
+
+/** The outline at an offset as a plain loop: the corner arcs only, so no three points are in line. */
+function cornerLoop(outline: Outline, offset: number, shiftX: number, shiftY: number): number[] {
+  const { halfX, halfY, radius } = outline;
+  const r = radius + offset;
+  const cx = [halfX - radius, -(halfX - radius), -(halfX - radius), halfX - radius];
+  const cy = [halfY - radius, halfY - radius, -(halfY - radius), -(halfY - radius)];
+  const loop: number[] = [];
+  for (let corner = 0; corner < 4; corner++) {
+    for (let s = 0; s <= outline.cornerSegments; s++) {
+      const a = ((corner + s / outline.cornerSegments) * Math.PI) / 2;
+      loop.push(cx[corner] + r * Math.cos(a) + shiftX, cy[corner] + r * Math.sin(a) + shiftY);
+    }
+  }
+  return loop;
 }
 
 /** A round hole through the plate that closes a swept part, chamfered on both faces. */
@@ -446,6 +501,8 @@ const MAX_HOLE_SEGMENTS = 200;
  * that can be closed with a flat fan (the outside bottom and the inside floor).
  * With `hole`, the plate between those two faces gets a round hole in its middle:
  * each face becomes a band from its ring to the hole, and the hole's wall joins them.
+ * With `engraving`, shapes are sunk into the first face. If that cannot be done
+ * cleanly the part is made without them, and `engraved` says which it was.
  */
 function sweepPart(
   outline: Outline,
@@ -453,7 +510,8 @@ function sweepPart(
   shiftX: number,
   shiftY = 0,
   hole: PlateHole | null = null,
-): PartBuffers {
+  engraving: Engraving | null = null,
+): PartBuffers & { engraved: boolean } {
   const ringCount = profile.length;
   const RING_SIZE = ringSize(outline);
   // The hole is a circle of its own, finer than the ring: the ring has few points
@@ -461,12 +519,13 @@ function sweepPart(
   const holeSize = hole
     ? Math.min(MAX_HOLE_SEGMENTS, Math.max(MIN_HOLE_SEGMENTS, Math.ceil((2 * Math.PI * hole.radius) / HOLE_FACET)))
     : 0;
-  const extra = hole ? HOLE_RINGS * holeSize : 2;
+  // An engraved first face has no centre: it is built separately, below.
+  const extra = hole ? HOLE_RINGS * holeSize : engraving ? 1 : 2;
   const vertexCount = ringCount * RING_SIZE + extra;
   const positions = new Float32Array(vertexCount * 3);
   profile.forEach((point, k) => writeRing(positions, k * RING_SIZE, outline, point, shiftX));
   const firstCenter = ringCount * RING_SIZE;
-  const lastCenter = firstCenter + 1;
+  const lastCenter = engraving ? firstCenter : firstCenter + 1;
   const holeBase = ringCount * RING_SIZE;
   // Direction of each vertex of the first ring seen from the centre, always increasing.
   const ringAngles = new Float64Array(RING_SIZE + 1);
@@ -497,8 +556,10 @@ function sweepPart(
       }
     });
   } else {
-    positions[firstCenter * 3] = shiftX;
-    positions[firstCenter * 3 + 2] = profile[0].z;
+    if (!engraving) {
+      positions[firstCenter * 3] = shiftX;
+      positions[firstCenter * 3 + 2] = profile[0].z;
+    }
     positions[lastCenter * 3] = shiftX;
     positions[lastCenter * 3 + 2] = profile[ringCount - 1].z;
   }
@@ -506,9 +567,11 @@ function sweepPart(
     for (let v = 1; v < positions.length; v += 3) positions[v] += shiftY;
   }
 
+  // Faces closed here: both, or only the last one when the first is engraved.
+  const faces = engraving ? 1 : 2;
   const closing = hole
-    ? 2 * (RING_SIZE + holeSize) * 3 + (HOLE_RINGS - 1) * holeSize * 6
-    : 2 * RING_SIZE * 3;
+    ? faces * (RING_SIZE + holeSize) * 3 + (HOLE_RINGS - 1) * holeSize * 6
+    : faces * RING_SIZE * 3;
   const indices = new Uint32Array((ringCount - 1) * RING_SIZE * 6 + closing);
   let o = 0;
   for (let k = 0; k < ringCount - 1; k++) {
@@ -524,7 +587,9 @@ function sweepPart(
   if (!hole) {
     for (let i = 0; i < RING_SIZE; i++) {
       const i1 = (i + 1) % RING_SIZE;
-      indices[o++] = firstCenter; indices[o++] = i1; indices[o++] = i;
+      if (!engraving) {
+        indices[o++] = firstCenter; indices[o++] = i1; indices[o++] = i;
+      }
       indices[o++] = lastCenter; indices[o++] = lastRing + i; indices[o++] = lastRing + i1;
     }
   } else {
@@ -542,12 +607,16 @@ function sweepPart(
       if (j >= holeSize || (i < RING_SIZE && nextRing <= nextHole)) {
         const ri1 = (i + 1) % RING_SIZE;
         // The same triangles as the fans, with the centre replaced by a hole vertex.
-        indices[o++] = holeBase + hj; indices[o++] = ri1; indices[o++] = ri;
+        if (!engraving) {
+          indices[o++] = holeBase + hj; indices[o++] = ri1; indices[o++] = ri;
+        }
         indices[o++] = topHole + hj; indices[o++] = lastRing + ri; indices[o++] = lastRing + ri1;
         i++;
       } else {
         const hj1 = (j + 1) % holeSize;
-        indices[o++] = holeBase + hj1; indices[o++] = ri; indices[o++] = holeBase + hj;
+        if (!engraving) {
+          indices[o++] = holeBase + hj1; indices[o++] = ri; indices[o++] = holeBase + hj;
+        }
         indices[o++] = topHole + hj; indices[o++] = lastRing + ri; indices[o++] = topHole + hj1;
         j++;
       }
@@ -565,8 +634,47 @@ function sweepPart(
     }
   }
 
-  // The winding above is right when the profile runs up the outside and down the
-  // inside. Check instead of assuming, and flip if a profile runs the other way.
+  if (engraving) {
+    const z0 = profile[0].z;
+    const step = Math.sign(profile[ringCount - 1].z - z0) * engraving.depth;
+    // The inner loop lies between the ring and the cavity's outline, which the
+    // shapes and the hole stay well inside.
+    const ringOffset = profile[0].offset;
+    const face = engravedFace({
+      positions,
+      ringBase: 0,
+      ringSize: RING_SIZE,
+      hole: hole ? { base: holeBase, size: holeSize } : null,
+      centre: [shiftX, shiftY],
+      inner: cornerLoop(outline, ringOffset > 1.5 ? ringOffset - 1 : ringOffset / 2, shiftX, shiftY),
+      shapes: engraving.shapes.map((shape) => ({
+        loops: shape.loops.map((loop) => loop.map((value, k) => value + (k % 2 === 0 ? shiftX : shiftY))),
+      })),
+      z: z0,
+      step,
+      vertexBase: vertexCount,
+    });
+    if (!face) return sweepPart(outline, profile, shiftX, shiftY, hole, null);
+    const allPositions = new Float32Array(positions.length + face.positions.length);
+    allPositions.set(positions);
+    allPositions.set(face.positions, positions.length);
+    const allIndices = new Uint32Array(indices.length + face.indices.length);
+    allIndices.set(indices);
+    allIndices.set(face.indices, indices.length);
+    return {
+      ...orientOutward(allPositions, allIndices),
+      shaded: { start: indices.length + face.sunkStart, count: face.indices.length - face.sunkStart },
+      engraved: true,
+    };
+  }
+  return { ...orientOutward(positions, indices), engraved: false };
+}
+
+/**
+ * The winding the sweep produces is right when the profile runs up the outside and
+ * down the inside. Checks instead of assuming, and flips if a profile runs the other way.
+ */
+function orientOutward(positions: Float32Array, indices: Uint32Array): PartBuffers {
   let volume = signedVolume(positions, indices, 0, indices.length);
   if (volume < 0) {
     for (let t = 0; t < indices.length; t += 3) {
@@ -825,7 +933,40 @@ export function generateBox(input: BoxParams, arrangement: BoxArrangement = 'pri
   const holeRadius = Math.min(p.fingerHoleDiameter / 2, holeRoom);
   const lidHole: PlateHole | null =
     p.fingerHole && holeRadius >= MIN_HOLE_RADIUS ? { radius: holeRadius, chamfer: holeChamfer } : null;
-  const lidShell = withLid ? sweepPart(outline, placedLid, lidShift, rowY, lidHole) : null;
+
+  // The lid's text: sunk into its top face, which lies on the bed when printing.
+  // Sized to the lid, and in front of the finger hole if there is one.
+  const textOutline = withLid ? outlineText(p.lidText) : null;
+  const textDepth = Math.min(TEXT_DEPTH, top / 2 - 0.05);
+  let textAt: { em: number; y: number } | null = null;
+  if (textOutline && textDepth >= MIN_TEXT_DEPTH) {
+    const roomX = halfX - TEXT_MARGIN;
+    const roomY = halfY - TEXT_MARGIN;
+    const roomRadius = Math.max(0, radius - TEXT_MARGIN);
+    const high = lidHole ? -(lidHole.radius + lidHole.chamfer + TEXT_MARGIN) : roomY;
+    const y = (high - roomY) / 2;
+    const unit = textSize(textOutline, 1);
+    let em = Math.min(
+      (TEXT_WIDTH_SHARE * 2 * roomX) / unit.width,
+      (TEXT_CAP_SHARE * 2 * halfY) / CAP_HEIGHT,
+      (high + roomY) / Math.max(unit.height, 1e-6),
+    );
+    // Shrink until the text's corners clear the lid's rounded corners.
+    const fits = (size: number): boolean => {
+      const w = (unit.width * size) / 2;
+      const h = (unit.height * size) / 2;
+      return [-1, 1].every((sx) => [-1, 1].every((sy) => insideRounded(sx * w, y + sy * h, roomX, roomY, roomRadius)));
+    };
+    for (let k = 0; k < 80 && em >= MIN_TEXT_EM && !fits(em); k++) em *= 0.96;
+    if (em >= MIN_TEXT_EM && fits(em)) textAt = { em, y };
+  }
+  // Seen from below, as the face on the bed is, the text is mirrored; with the lid
+  // turned over onto the box it reads right.
+  const engraving =
+    textOutline && textAt
+      ? { shapes: placeText(textOutline, textAt.em, 0, textAt.y, !closed), depth: textDepth }
+      : null;
+  const lidShell = withLid ? sweepPart(outline, placedLid, lidShift, rowY, lidHole, engraving) : null;
 
   // The maker's mark: inside the lid, where it shows when the box is opened and is
   // in nobody's way. Beside the finger hole if there is one. A tray without a lid
@@ -843,7 +984,7 @@ export function generateBox(input: BoxParams, arrangement: BoxArrangement = 'pri
       if (scale > 0) stampAt = { y: 0, scale };
     }
   }
-  let lid = lidShell;
+  let lid: PartBuffers | null = lidShell;
   if (stampAt && lidShell) {
     // On the plate's inner face: at `top` and rising when printed upside down, and
     // the mirror of that when the lid is on the box.
@@ -863,7 +1004,10 @@ export function generateBox(input: BoxParams, arrangement: BoxArrangement = 'pri
   const indices = new Uint32Array(buffers.reduce((sum, part) => sum + part.indices.length, 0));
   let vertexBase = 0;
   let indexBase = 0;
+  let shaded: IndexRange | undefined;
   for (const part of buffers) {
+    const run = (part as PartBuffers).shaded;
+    if (run) shaded = { start: run.start + indexBase, count: run.count };
     positions.set(part.positions, vertexBase * 3);
     for (let k = 0; k < part.indices.length; k++) indices[indexBase + k] = part.indices[k] + vertexBase;
     vertexBase += part.positions.length / 3;
@@ -890,12 +1034,12 @@ export function generateBox(input: BoxParams, arrangement: BoxArrangement = 'pri
     : null;
   const bodySize = { width: p.innerWidth + 2 * plainOffset, depth: p.innerDepth + 2 * plainOffset, height: bodyHeight };
   const pieces: BoxPiece[] = [{ id: 'body', mesh: { positions: body.positions, indices: body.indices } }];
-  if (lid) pieces.push({ id: 'lid', mesh: { positions: lid.positions, indices: lid.indices } });
+  if (lid) pieces.push({ id: 'lid', mesh: { positions: lid.positions, indices: lid.indices, shaded: lid.shaded } });
   if (divider) pieces.push({ id: 'divider', mesh: { positions: divider.positions, indices: divider.indices } });
 
   return {
     parts: closed ? [aabbOf(positions)] : buffers.map((part) => aabbOf(part.positions)),
-    mesh: { positions, indices },
+    mesh: { positions, indices, shaded },
     pieces,
     assembly: {
       bodyX: bodyShift,
@@ -913,6 +1057,8 @@ export function generateBox(input: BoxParams, arrangement: BoxArrangement = 'pri
       fingerHole: withLid && lidHole ? 2 * lidHole.radius : 0,
       lidHeadroom: headroom,
       stamp: stampAt !== null,
+      lidText: lidShell?.engraved ?? false,
+      lidTextCap: lidShell?.engraved && textAt ? textAt.em * CAP_HEIGHT : 0,
       body: bodySize,
       lid: withLid ? { width: p.innerWidth + 2 * outer, depth: p.innerDepth + 2 * outer, height: top + lidSkirt } : { width: 0, depth: 0, height: 0 },
       closed: withLid

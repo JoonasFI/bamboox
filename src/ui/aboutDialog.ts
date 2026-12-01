@@ -20,6 +20,8 @@ const CREDITS: readonly Credit[] = [
   { name: 'TypeScript', url: 'https://www.typescriptlang.org/', license: 'Apache-2.0', role: ABOUT.roles.typescript },
   { name: 'Vitest', url: 'https://vitest.dev/', license: 'MIT', role: ABOUT.roles.vitest },
   { name: 'ESLint', url: 'https://eslint.org/', license: 'MIT', role: ABOUT.roles.eslint },
+  { name: 'cdt2d', url: 'https://github.com/mikolalysenko/cdt2d', license: 'MIT', role: ABOUT.roles.cdt2d },
+  { name: 'Jost', url: 'https://github.com/indestructible-type/Jost', license: 'OFL-1.1', role: ABOUT.roles.jost },
   {
     name: 'Bambu Studio',
     url: 'https://github.com/bambulab/BambuStudio',

@@ -16,6 +16,7 @@ project for Bambu Studio, or an STL for any printer.
 - **Any size, also round.** Give the inside or the outside dimensions, or snap the outer size to a grid so boxes stack side by side.
 - **Dividers.** A loose insert or walls built into the body, with compartments of any size: drag the walls in the preview.
 - **Lid options.** Flush with the body, a finger hole, extra room inside the lid, or no lid at all.
+- **Text on the lid.** A line of text sunk into the top of the lid, sized to fit it.
 - **Ready-made boxes.** Playing cards, batteries, SD cards, screwdriver bits, cotton pads and more, as starting points.
 - **3MF for Bambu Studio.** The project carries the printer, filament and print settings, so it is ready to slice. Supported printers: P2S, P1S, P1P, X1 Carbon, X1, X1E, A1, A1 mini, A2L and H2S.
 - **STL for everything else.**

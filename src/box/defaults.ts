@@ -14,6 +14,7 @@ const PER_BOX_KEYS: ReadonlySet<BoxKey> = new Set<BoxKey>([
   'innerDepth',
   'innerHeight',
   'lidHeight',
+  'lidText',
   'dividers',
   'dividerColumns',
   'dividerColumnSplits',

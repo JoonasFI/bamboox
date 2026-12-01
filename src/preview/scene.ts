@@ -77,7 +77,14 @@ export interface AssemblyModel {
   divider: { mesh: MeshData; x: number; y: number; floor: number } | null;
 }
 
-/** Flat-shaded geometry: every triangle gets its own vertices, so edges stay crisp. */
+/** How much of the filament's colour the sunk letters of a lid keep, so they read from any angle. */
+const SHADED_TINT = 0.55;
+
+/**
+ * Flat-shaded geometry: every triangle gets its own vertices, so edges stay crisp.
+ * It carries a tint per vertex (for a material with `vertexColors`): white, and
+ * darker over the mesh's shaded run.
+ */
 export function flatGeometry(mesh: MeshData): THREE.BufferGeometry {
   const positions = new Float32Array(mesh.indices.length * 3);
   for (let k = 0; k < mesh.indices.length; k++) {
@@ -88,6 +95,9 @@ export function flatGeometry(mesh: MeshData): THREE.BufferGeometry {
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const tint = new Float32Array(positions.length).fill(1);
+  if (mesh.shaded) tint.fill(SHADED_TINT, mesh.shaded.start * 3, (mesh.shaded.start + mesh.shaded.count) * 3);
+  geometry.setAttribute('color', new THREE.BufferAttribute(tint, 3));
   geometry.computeVertexNormals();
   return geometry;
 }
@@ -116,6 +126,7 @@ export class PreviewScene {
     roughness: 0.6,
     metalness: 0,
     side: THREE.DoubleSide,
+    vertexColors: true,
   });
   private dimensions: THREE.Group | null = null;
   private buildBox: THREE.LineSegments | null = null;

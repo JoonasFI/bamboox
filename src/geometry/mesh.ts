@@ -6,4 +6,15 @@ export interface MeshData {
   positions: Float32Array;
   /** Triangles, counter-clockwise seen from outside. */
   indices: Uint32Array;
+  /**
+   * A run of `indices` that the preview draws darker, so that it stands out: the
+   * letters sunk into a lid. It changes nothing in the shape or in what is exported.
+   */
+  shaded?: IndexRange;
+}
+
+/** A run of entries in an index array. */
+export interface IndexRange {
+  start: number;
+  count: number;
 }

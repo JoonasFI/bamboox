@@ -211,6 +211,32 @@ export function checkboxControl(
   };
 }
 
+/** One line of free text. */
+export function textControl(
+  id: string,
+  get: () => string,
+  set: (value: string) => void,
+  options: { maxLength: number; placeholder?: string },
+): Control {
+  const input = document.createElement('input');
+  input.id = id;
+  input.type = 'text';
+  input.className = 'text-input';
+  input.maxLength = options.maxLength;
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  if (options.placeholder) input.placeholder = options.placeholder;
+  input.addEventListener('input', () => set(input.value));
+  return {
+    element: input,
+    labelTarget: input,
+    sync: () => {
+      // Leave the field alone while it is being typed in: the caret would jump.
+      if (input.value !== get()) input.value = get();
+    },
+  };
+}
+
 /** A drop-down list, for options that are too many or too long for buttons. */
 export function selectControl<T extends string>(
   id: string,

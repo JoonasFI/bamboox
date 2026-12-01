@@ -16,6 +16,7 @@ projekti Bambu Studioon tai STL-tiedosto mille tahansa tulostimelle.
 - **Mikä tahansa koko, myös pyöreä.** Anna sisä- tai ulkomitat, tai pyöristä ulkomitat ruudukkoon, jolloin kotelot sopivat vierekkäin ja päällekkäin.
 - **Väliseinät.** Irtokappale tai runkoon kiinteät seinät, ja lokerot voivat olla erikokoisia: seiniä siirretään vetämällä esikatselussa.
 - **Kannen vaihtoehdot.** Rungon tasalla oleva kansi, sormireikä, lisätila kannen sisällä tai kokonaan kanneton rasia.
+- **Teksti kannessa.** Kannen päälle upotettu tekstirivi, joka mitoitetaan kannen koon mukaan.
 - **Valmiit mallit.** Pelikortit, paristot, SD-kortit, ruuvauskärjet, vanulaput ja muita lähtökohdaksi.
 - **3MF Bambu Studioon.** Projektissa ovat tulostin, filamentti ja tulostusasetukset, joten sen voi viipaloida suoraan. Tuetut tulostimet: P2S, P1S, P1P, X1 Carbon, X1, X1E, A1, A1 mini, A2L ja H2S.
 - **STL kaikille muille.**

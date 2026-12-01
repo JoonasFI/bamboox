@@ -8,6 +8,7 @@ import {
   segmentedControl,
   selectControl,
   switchControl,
+  textControl,
   type Choice,
   type Control,
 } from './controls';
@@ -22,6 +23,8 @@ interface FieldDef {
   segmented?: boolean;
   /** Small explanation under the control. */
   help?: string;
+  /** Shown in an empty text field. */
+  placeholder?: string;
   /** The field is only shown when this returns true. */
   showIf?: (p: BoxParams) => boolean;
 }
@@ -73,6 +76,7 @@ const SECTIONS: readonly SectionDef[] = [
     toggle: 'lid',
     fields: [
       { key: 'flushLid', help: BOX.help.flushLid },
+      { key: 'lidText', help: BOX.help.lidText, placeholder: BOX.lidTextPlaceholder },
       { key: 'fingerHole', help: BOX.help.fingerHole },
       { key: 'fingerHoleDiameter', unit: mm, showIf: (p) => p.fingerHole },
       { key: 'lidHeight', unit: mm, help: BOX.help.lidHeight },
@@ -188,6 +192,11 @@ export function createBoxPanel(
     } else if (spec.kind === 'boolean') {
       // Switches are kept for turning a whole section on and off; an option is a tick box.
       control = checkboxControl(id, labelText, () => values[key] as boolean, change);
+    } else if (spec.kind === 'text') {
+      control = textControl(id, () => values[key] as string, change, {
+        maxLength: spec.maxLength,
+        placeholder: def.placeholder,
+      });
     } else if (def.segmented) {
       control = segmentedControl(id, labelText, choicesFor(key, spec, true), () => values[key] as string, change);
     } else {

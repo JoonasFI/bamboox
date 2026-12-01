@@ -17,6 +17,7 @@ import {
 import { PRESETS, presetParams, type Preset } from './box/presets';
 import { recommendThickness } from './box/recommend';
 import { BOX_SPEC, validateBoxParams, type BoxKey, type BoxParams } from './box/params';
+import { missingGlyphs } from './box/text';
 import { startAnalytics, track } from './app/analytics';
 import { History } from './app/history';
 import { boxFileBase, parseBoxDesign, serializeDesign } from './export/design';
@@ -483,6 +484,12 @@ function regenerate(): void {
   }
   if (!supportsNozzle(valid.material, machine.nozzle)) {
     warn('material', WARNINGS.nozzleUnsupported(material.label, fmt(diameter)));
+  }
+  // Text that does not fit is left out, and so is a character the typeface lacks.
+  if (layout.hasLid && valid.lidText.trim() !== '') {
+    const missing = missingGlyphs(valid.lidText.trim());
+    if (!layout.lidText) warn('lidText', BOX.warnings.textOmitted);
+    else if (missing.length > 0) warn('lidText', BOX.warnings.textMissing(missing.join(' ')));
   }
   // A small lid gets a smaller hole than asked for, or none.
   if (layout.hasLid && valid.fingerHole) {

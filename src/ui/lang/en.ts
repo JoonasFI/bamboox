@@ -178,6 +178,8 @@ export const ABOUT = {
     vitest: 'tests',
     eslint: 'code checking',
     bambu: 'Printer, filament and colour data, and the settings templates of the 3MF project',
+    cdt2d: 'triangulation of the lid text',
+    jost: 'typeface of the lid text',
   },
   copyright: '© 2026 Joonas Wilska',
   contact: 'contact@wilska.fi',
@@ -257,6 +259,7 @@ export const BOX = {
     stamp: '∞ mark',
     lid: 'Lid',
     flushLid: 'Flush outside',
+    lidText: 'Text on the lid',
     fingerHole: 'Finger hole',
     fingerHoleDiameter: 'Hole diameter',
     lidHeight: 'Lid height',
@@ -286,6 +289,7 @@ export const BOX = {
   help: {
     gridSnap: 'The outer size is rounded up to the grid, so boxes fit side by side and on top of each other.',
     flushLid: 'The lid is as wide as the body, and the top of the body is stepped in for it.',
+    lidText: 'Sunk into the top of the lid and sized to fit it. Prints without supports.',
     fingerHole: 'A round hole in the middle of the lid for pulling it off. Its edges have a small chamfer.',
     stamp: 'A small raised infinity sign inside the lid (on the floor of a box without a lid).',
     lidHeight: '0 = as low as possible.',
@@ -358,12 +362,15 @@ export const BOX = {
       `A compartment will be only ${size} mm wide. Use fewer compartments or thinner dividers.`,
     holeReduced: (built: string): string => `The lid is so small that the hole will be ${built} mm.`,
     holeOmitted: 'The lid is too small for a finger hole, so none is made.',
+    textOmitted: 'The text does not fit the lid at a readable size, so it is left out. Shorten the text or make the lid larger.',
+    textMissing: (chars: string): string => `These characters cannot be made and are left out: ${chars}`,
     thinWall: (wall: string, width: string): string =>
       `A wall of ${wall} mm is less than two lines wide (${width} mm), so it will be fragile.`,
   },
   partNames: { body: 'body', lid: 'lid', divider: 'dividers' },
   dividerNote: (columns: number, rows: number, size: string): string => `${columns * rows} compartments, each about ${size} mm`,
   dividerNoteUneven: (columns: number, rows: number, size: string): string => `${columns * rows} compartments, the narrowest ${size} mm`,
+  lidTextPlaceholder: 'e.g. Screws 4 mm',
   hint3mf:
     'The 3MF opens in Bambu Studio with the settings in place: printer, nozzle, plate, material and layer height. Body and lid are separate objects. Check the filament before printing.',
   fuzzyHint: (extra: string): string =>

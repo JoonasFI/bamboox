@@ -3,6 +3,7 @@
 import { DEFAULT_FILAMENT_ID, filamentIds } from '../printer/filaments';
 import type { Material } from '../printer/types';
 import type { Quality, Surface } from '../printer/quality';
+import { LID_TEXT_MAX, cleanText } from './text';
 
 /** Whether the width, depth and height controls give the cavity or the closed outside. */
 export type DimensionMode = 'inner' | 'outer';
@@ -33,6 +34,8 @@ export interface BoxParams {
    * much longer, so the contents stand out of the open body. The closed box is the same size.
    */
   lidHeadroom: number;
+  /** Text sunk into the top of the lid; empty for none. */
+  lidText: string;
   /** A round hole in the middle of the lid, to pull it off with a finger. */
   fingerHole: boolean;
   /** Diameter of the finger hole. */
@@ -117,7 +120,15 @@ export interface BoxListSpec {
   maxLength: number;
 }
 
-export type BoxSpec = BoxNumberSpec | BoxBooleanSpec | BoxEnumSpec<string> | BoxListSpec;
+/** A line of free text. */
+export interface BoxTextSpec {
+  kind: 'text';
+  group: BoxGroup;
+  default: string;
+  maxLength: number;
+}
+
+export type BoxSpec = BoxNumberSpec | BoxBooleanSpec | BoxEnumSpec<string> | BoxListSpec | BoxTextSpec;
 
 type SpecFor<T> = [T] extends [number[]]
   ? BoxListSpec
@@ -129,6 +140,9 @@ type SpecFor<T> = [T] extends [number[]]
       ? BoxEnumSpec<T>
       : never;
 
+/** Parameters that hold free text; every other string is one of a list of options. */
+type TextKey = 'lidText';
+
 const num = (group: BoxGroup, def: number, min: number, max: number, step: number): BoxNumberSpec => ({
   kind: 'number',
   group,
@@ -138,7 +152,7 @@ const num = (group: BoxGroup, def: number, min: number, max: number, step: numbe
   step,
 });
 
-export const BOX_SPEC: { [K in BoxKey]: SpecFor<BoxParams[K]> } = {
+export const BOX_SPEC: { [K in BoxKey]: K extends TextKey ? BoxTextSpec : SpecFor<BoxParams[K]> } = {
   dimensionMode: { kind: 'enum', group: 'size', default: 'inner', options: ['inner', 'outer'] },
   innerWidth: num('size', 60, 10, 240, 0.5),
   innerDepth: num('size', 40, 10, 240, 0.5),
@@ -152,6 +166,7 @@ export const BOX_SPEC: { [K in BoxKey]: SpecFor<BoxParams[K]> } = {
   stamp: { kind: 'boolean', group: 'walls', default: true },
   lid: { kind: 'boolean', group: 'walls', default: true },
   flushLid: { kind: 'boolean', group: 'walls', default: false },
+  lidText: { kind: 'text', group: 'walls', default: '', maxLength: LID_TEXT_MAX },
   fingerHole: { kind: 'boolean', group: 'walls', default: false },
   fingerHoleDiameter: num('walls', 20, 8, 60, 1),
   lidHeight: num('walls', 0, 0, 200, 0.5),
@@ -233,6 +248,10 @@ export function validateBoxParams(input: Partial<Record<BoxKey, unknown>>): BoxV
     } else if (spec.kind === 'boolean') {
       out[key] = typeof raw === 'boolean' ? raw : spec.default;
       if (typeof raw !== 'boolean') adjusted.push(key);
+    } else if (spec.kind === 'text') {
+      const value = typeof raw === 'string' ? cleanText(raw) : spec.default;
+      out[key] = value;
+      if (value !== raw) adjusted.push(key);
     } else if (typeof raw === 'string' && spec.options.includes(raw)) {
       out[key] = raw;
     } else {

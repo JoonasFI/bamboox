@@ -179,6 +179,8 @@ export const ABOUT = {
     vitest: 'testit',
     eslint: 'koodin tarkistus',
     bambu: 'Tulostin-, filamentti- ja väritiedot sekä 3MF-projektin asetuspohjat',
+    cdt2d: 'kannen tekstin kolmiointi',
+    jost: 'kannen tekstin kirjasin',
   },
   copyright: '© 2026 Joonas Wilska',
   contact: 'contact@wilska.fi',
@@ -258,6 +260,7 @@ export const BOX = {
     stamp: '∞-merkki',
     lid: 'Kansi',
     flushLid: 'Tasainen ulkopinta',
+    lidText: 'Teksti kannessa',
     fingerHole: 'Sormireikä',
     fingerHoleDiameter: 'Reiän halkaisija',
     lidHeight: 'Kannen korkeus',
@@ -287,6 +290,7 @@ export const BOX = {
   help: {
     gridSnap: 'Ulkomitat pyöristyvät ylös ruudukkoon, jotta kotelot sopivat vierekkäin ja päällekkäin.',
     flushLid: 'Kansi on yhtä leveä kuin runko, ja rungon yläosassa on sisennys kannelle.',
+    lidText: 'Upotetaan kannen päälle ja mitoitetaan kannen koon mukaan. Tulostuu ilman tukia.',
     fingerHole: 'Pyöreä reikä kannen keskellä, josta kannen saa vedettyä auki. Reunoissa on pieni viiste.',
     stamp: 'Pieni kohokuvioitu äärettömyysmerkki kannen sisäpinnassa (kannettomassa rasiassa pohjassa).',
     lidHeight: '0 = matalin mahdollinen.',
@@ -360,12 +364,15 @@ export const BOX = {
       `Lokerosta tulee vain ${size} mm leveä. Vähennä lokeroita tai ohenna väliseinää.`,
     holeReduced: (built: string): string => `Kansi on niin pieni, että reiästä tulee ${built} mm.`,
     holeOmitted: 'Kansi on liian pieni sormireiälle, joten reikää ei tehdä.',
+    textOmitted: 'Teksti ei mahdu kanteen luettavan kokoisena, joten sitä ei tehdä. Lyhennä tekstiä tai suurenna kantta.',
+    textMissing: (chars: string): string => `Näitä merkkejä ei voi tehdä, joten ne jäävät pois: ${chars}`,
     thinWall: (wall: string, width: string): string =>
       `Seinämä ${wall} mm on alle kahden viivan levyinen (${width} mm), joten siitä tulee hauras.`,
   },
   partNames: { body: 'runko', lid: 'kansi', divider: 'valiseinat' },
   dividerNote: (columns: number, rows: number, size: string): string => `${columns * rows} lokeroa, kukin noin ${size} mm`,
   dividerNoteUneven: (columns: number, rows: number, size: string): string => `${columns * rows} lokeroa, kapein ${size} mm`,
+  lidTextPlaceholder: 'esim. Ruuvit 4 mm',
   hint3mf:
     '3MF avautuu Bambu Studiossa valmiilla asetuksilla: tulostin, suutin, levy, materiaali ja kerroskorkeus. Runko ja kansi ovat erillisiä kappaleita. Tarkista filamentti ennen tulostusta.',
   fuzzyHint: (extra: string): string =>
