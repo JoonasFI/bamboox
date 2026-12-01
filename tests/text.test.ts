@@ -214,6 +214,37 @@ describe('text on the lid', () => {
     expect(tailed[0] + tailed[1]).toBeCloseTo(0, 3);
   });
 
+  it('centres a text of small letters on the height of a small letter', () => {
+    const middle = (text: string): number | undefined => outlineText(text)?.middle;
+    expect(middle('ruuvit')).toBe(FONT.xHeight / 2);
+    expect(middle('ruuvit, mutterit & öljy')).toBe(FONT.xHeight / 2);
+    expect(middle('Ruuvit')).toBe(FONT.capHeight / 2);
+    expect(middle('ruuvit 4 mm')).toBe(FONT.capHeight / 2);
+    expect(middle('ÄITI')).toBe(FONT.capHeight / 2);
+    // Signs alone are set like capitals.
+    expect(middle('& – !')).toBe(FONT.capHeight / 2);
+    expect(FONT.xHeight).toBeGreaterThan(0.5 * FONT.capHeight);
+    expect(FONT.xHeight).toBeLessThan(FONT.capHeight);
+
+    // On the lid, the x is in the middle whether or not a g hangs beside it.
+    const xMiddle = (text: string): number => {
+      const result = generateBox(box({ lidText: text, innerWidth: 100, innerDepth: 60 }), 'closed');
+      const lid = result.pieces[1].mesh.positions;
+      const floor = result.layout.closed.height - 0.4;
+      let min = Infinity;
+      let max = -Infinity;
+      for (let v = 0; v < lid.length; v += 3) {
+        if (Math.abs(lid[v + 2] - floor) < 1e-4 && lid[v] < -15) {
+          min = Math.min(min, lid[v + 1]);
+          max = Math.max(max, lid[v + 1]);
+        }
+      }
+      return (min + max) / 2;
+    };
+    expect(xMiddle('xvvvv')).toBeCloseTo(0, 3);
+    expect(xMiddle('xvvvg')).toBeCloseTo(0, 3);
+  });
+
   it('travels in a shared link', () => {
     const p = box({ lidText: 'Äiti & Öljy' });
     expect(decodeShare(encodeShare(p))?.params.lidText).toBe('Äiti & Öljy');

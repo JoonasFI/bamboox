@@ -235,6 +235,7 @@ def main():
     data = {
         "name": name,
         "capHeight": font["OS/2"].sCapHeight,
+        "xHeight": font["OS/2"].sxHeight,
         "glyphs": glyphs,
         "kerning": dict(sorted(kerning.items())),
     }
@@ -247,7 +248,7 @@ def main():
         "// shapes (s): an outer loop, counter-clockwise, followed by its holes, clockwise,\n"
         "// each as a flat list of x, y pairs.\n\n"
         "export interface GlyphData {\n  a: number;\n  s: number[][][];\n}\n\n"
-        "export interface FontData {\n  name: string;\n  capHeight: number;\n"
+        "export interface FontData {\n  name: string;\n  capHeight: number;\n  xHeight: number;\n"
         "  glyphs: Record<string, GlyphData>;\n  kerning: Record<string, number>;\n}\n\n"
         f"export const FONT: FontData = {body};\n",
         encoding="utf-8",

@@ -20,6 +20,26 @@ export interface TextOutline {
   maxX: number;
   minY: number;
   maxY: number;
+  /** Height above the baseline of the line the text is centred on in height. */
+  middle: number;
+}
+
+/**
+ * The line a text is centred on in height, above its baseline: halfway up a capital
+ * letter, or halfway up a small one when the text has small letters and neither
+ * capitals nor digits. Tails below the line and stems above it are left out of the
+ * balance, so they do not push the word up or down.
+ */
+function middleLine(chars: string[]): number {
+  let small = false;
+  for (const char of chars) {
+    if (char >= '0' && char <= '9') return FONT.capHeight / 2;
+    const lower = char.toLowerCase();
+    if (lower === char.toUpperCase()) continue;
+    if (char !== lower) return FONT.capHeight / 2;
+    small = true;
+  }
+  return (small ? FONT.xHeight : FONT.capHeight) / 2;
 }
 
 /** Whether the typeface has a glyph for this character. */
@@ -51,8 +71,8 @@ export function outlineText(text: string): TextOutline | null {
   let maxX = -Infinity;
   let minY = Infinity;
   let maxY = -Infinity;
-  for (const char of Array.from(text.trim())) {
-    if (!hasGlyph(char)) continue;
+  const drawn = Array.from(text.trim()).filter(hasGlyph);
+  for (const char of drawn) {
     const glyph = FONT.glyphs[char];
     pen += FONT.kerning[previous + char] ?? 0;
     for (const shape of glyph.s) {
@@ -73,7 +93,7 @@ export function outlineText(text: string): TextOutline | null {
     pen += glyph.a;
     previous = char;
   }
-  return shapes.length > 0 ? { shapes, minX, maxX, minY, maxY } : null;
+  return shapes.length > 0 ? { shapes, minX, maxX, minY, maxY, middle: middleLine(drawn) } : null;
 }
 
 /** Width and height of the text's ink at the given em size, mm. */
@@ -83,23 +103,25 @@ export function textSize(outline: TextOutline, em: number): { width: number; hei
 
 /**
  * How far the text's ink reaches above and below the line it is centred on, at the
- * given em size, mm. The line is halfway up a capital letter, so a descender (the
- * tail of a J or a g) hangs below without lifting the rest of the text.
+ * given em size, mm. The line is halfway up the text's capitals (or its small letters,
+ * if it has no capitals), so a descender (the tail of a J or a g) hangs below without
+ * lifting the rest of the text.
  */
 export function textReach(outline: TextOutline, em: number): { up: number; down: number } {
-  const middle = FONT.capHeight / 2;
+  const { middle } = outline;
   return { up: ((outline.maxY - middle) * em) / UNITS, down: ((middle - outline.minY) * em) / UNITS };
 }
 
 /**
  * The text at the given em size, centred on (cx, cy): the middle of its ink sideways,
- * and halfway up its capital letters in height, as labels are usually set. Mirrored,
+ * and halfway up its capital letters in height (its small letters, if it has no
+ * capitals), as labels are usually set. Mirrored,
  * it reads right when looked at from below, as the underside of a part on the bed is.
  */
 export function placeText(outline: TextOutline, em: number, cx: number, cy: number, mirrored: boolean): EngraveShape[] {
   const scale = em / UNITS;
   const midX = (outline.minX + outline.maxX) / 2;
-  const midY = FONT.capHeight / 2;
+  const midY = outline.middle;
   const flip = mirrored ? -1 : 1;
   return outline.shapes.map((shape) => ({
     loops: shape.map((loop) => {
