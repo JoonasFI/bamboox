@@ -3,7 +3,7 @@
 What has changed in Bamb∞x, newest first. Versions follow the number shown in the
 About dialog.
 
-## Unreleased
+## 0.4.0 – 2026-12-01
 
 ### Added
 - Text on the lid: type a line of text and it is sunk into the top of the lid, set in Jost and sized to fit the lid. It prints without supports, and the preview shows the letters darker. With a finger hole the text sits in front of the hole.
