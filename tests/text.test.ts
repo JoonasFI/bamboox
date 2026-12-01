@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { FONT } from '../src/box/fontData';
 import { generateBox } from '../src/box/geometry';
 import { DEFAULT_BOX_PARAMS, validateBoxParams, type BoxParams } from '../src/box/params';
-import { CAP_HEIGHT, LID_TEXT_MAX, cleanText, missingGlyphs, outlineText, placeText, textSize } from '../src/box/text';
+import { CAP_HEIGHT, LID_TEXT_MAX, cleanText, missingGlyphs, outlineText, placeText, textReach, textSize } from '../src/box/text';
 import { decodeShare, encodeShare } from '../src/export/share';
 import { meshVolume } from '../src/geometry/analysis';
 import { CLEAN_TOPOLOGY, inspectTopology } from './helpers';
@@ -50,8 +50,8 @@ describe('text layout', () => {
     expect(outlineText('→')).toBeNull();
   });
 
-  it('places the text centred, and mirrored without turning its loops inside out', () => {
-    const outline = outlineText('Ab');
+  it('places the text centred on its capitals, and mirrored without turning its loops inside out', () => {
+    const outline = outlineText('Hb');
     if (!outline) throw new Error('no outline');
     const size = textSize(outline, 10);
     for (const mirrored of [false, true]) {
@@ -59,14 +59,18 @@ describe('text layout', () => {
       const xs = shapes.flatMap((shape) => shape.loops.flatMap((loop) => loop.filter((_, k) => k % 2 === 0)));
       const ys = shapes.flatMap((shape) => shape.loops.flatMap((loop) => loop.filter((_, k) => k % 2 === 1)));
       expect((Math.min(...xs) + Math.max(...xs)) / 2).toBeCloseTo(5, 9);
-      expect((Math.min(...ys) + Math.max(...ys)) / 2).toBeCloseTo(-3, 9);
+      // The H stands on the baseline and is exactly as tall as a capital: its middle is the anchor.
+      const capYs = shapes[0].loops[0].filter((_, k) => k % 2 === 1);
+      expect((Math.min(...capYs) + Math.max(...capYs)) / 2).toBeCloseTo(-3, 9);
+      expect(Math.max(...ys)).toBeCloseTo(-3 + textReach(outline, 10).up, 9);
+      expect(Math.min(...ys)).toBeCloseTo(-3 - textReach(outline, 10).down, 9);
       expect(Math.max(...xs) - Math.min(...xs)).toBeCloseTo(size.width, 9);
       for (const shape of shapes) {
         expect(area(shape.loops[0])).toBeGreaterThan(0);
         for (const hole of shape.loops.slice(1)) expect(area(hole)).toBeLessThan(0);
       }
     }
-    // The capital A is on the left as read, and on the right when mirrored.
+    // The capital H is on the left as read, and on the right when mirrored.
     const leftmost = (mirrored: boolean): number => Math.min(...placeText(outline, 10, 0, 0, mirrored)[0].loops[0].filter((_, k) => k % 2 === 0));
     expect(leftmost(false)).toBeLessThan(0);
     expect(leftmost(true)).toBeGreaterThan(-size.width / 2 + 1);
@@ -184,6 +188,30 @@ describe('text on the lid', () => {
     expect(maxY).toBeLessThan(-result.layout.fingerHole / 2);
     expect(minY).toBeGreaterThan(-35);
     expect(maxX).toBeLessThan(40);
+  });
+
+  it('does not let a tail below the line lift the word', () => {
+    // The J of Jost hangs below the baseline; the other capitals must stay where they are without it.
+    const capitalsY = (text: string): [number, number] => {
+      const p = box({ lidText: text, innerWidth: 100, innerDepth: 60 });
+      const result = generateBox(p, 'closed');
+      const lid = result.pieces[1].mesh.positions;
+      const floor = result.layout.closed.height - 0.4;
+      // Flat-topped letters only on the left (round ones overshoot the line): the J is at the far right.
+      let min = Infinity;
+      let max = -Infinity;
+      for (let v = 0; v < lid.length; v += 3) {
+        if (Math.abs(lid[v + 2] - floor) < 1e-4 && lid[v] < -15) {
+          min = Math.min(min, lid[v + 1]);
+          max = Math.max(max, lid[v + 1]);
+        }
+      }
+      return [min, max];
+    };
+    const plain = capitalsY('HIIII');
+    const tailed = capitalsY('HIIIJ');
+    expect(plain[0] + plain[1]).toBeCloseTo(0, 3);
+    expect(tailed[0] + tailed[1]).toBeCloseTo(0, 3);
   });
 
   it('travels in a shared link', () => {

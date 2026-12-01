@@ -82,13 +82,24 @@ export function textSize(outline: TextOutline, em: number): { width: number; hei
 }
 
 /**
- * The text at the given em size with the middle of its ink at (cx, cy). Mirrored,
+ * How far the text's ink reaches above and below the line it is centred on, at the
+ * given em size, mm. The line is halfway up a capital letter, so a descender (the
+ * tail of a J or a g) hangs below without lifting the rest of the text.
+ */
+export function textReach(outline: TextOutline, em: number): { up: number; down: number } {
+  const middle = FONT.capHeight / 2;
+  return { up: ((outline.maxY - middle) * em) / UNITS, down: ((middle - outline.minY) * em) / UNITS };
+}
+
+/**
+ * The text at the given em size, centred on (cx, cy): the middle of its ink sideways,
+ * and halfway up its capital letters in height, as labels are usually set. Mirrored,
  * it reads right when looked at from below, as the underside of a part on the bed is.
  */
 export function placeText(outline: TextOutline, em: number, cx: number, cy: number, mirrored: boolean): EngraveShape[] {
   const scale = em / UNITS;
   const midX = (outline.minX + outline.maxX) / 2;
-  const midY = (outline.minY + outline.maxY) / 2;
+  const midY = FONT.capHeight / 2;
   const flip = mirrored ? -1 : 1;
   return outline.shapes.map((shape) => ({
     loops: shape.map((loop) => {

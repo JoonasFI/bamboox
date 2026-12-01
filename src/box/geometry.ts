@@ -21,7 +21,7 @@ import { barsArea, barsSize, dividerBars, extrudeBars, narrowestCompartment, pla
 import type { BoxParams } from './params';
 import { engravedFace, type EngraveShape } from './engrave';
 import { infinityStamp, stampHalfSize, stampScale } from './stamp';
-import { CAP_HEIGHT, outlineText, placeText, textSize } from './text';
+import { CAP_HEIGHT, outlineText, placeText, textReach, textSize } from './text';
 
 /** Fewest and most segments per corner arc. */
 const MIN_CORNER_SEGMENTS = 12;
@@ -946,16 +946,20 @@ export function generateBox(input: BoxParams, arrangement: BoxArrangement = 'pri
     const high = lidHole ? -(lidHole.radius + lidHole.chamfer + TEXT_MARGIN) : roomY;
     const y = (high - roomY) / 2;
     const unit = textSize(textOutline, 1);
+    // The text is centred on the middle of its capitals, not of its ink: a tail
+    // below the line (J, g, a comma) must not lift the whole word.
+    const reach = textReach(textOutline, 1);
     let em = Math.min(
       (TEXT_WIDTH_SHARE * 2 * roomX) / unit.width,
       (TEXT_CAP_SHARE * 2 * halfY) / CAP_HEIGHT,
-      (high + roomY) / Math.max(unit.height, 1e-6),
+      (high + roomY) / 2 / Math.max(reach.up, reach.down, 1e-6),
     );
     // Shrink until the text's corners clear the lid's rounded corners.
     const fits = (size: number): boolean => {
       const w = (unit.width * size) / 2;
-      const h = (unit.height * size) / 2;
-      return [-1, 1].every((sx) => [-1, 1].every((sy) => insideRounded(sx * w, y + sy * h, roomX, roomY, roomRadius)));
+      return [-1, 1].every((sx) =>
+        [reach.up * size, -reach.down * size].every((dy) => insideRounded(sx * w, y + dy, roomX, roomY, roomRadius)),
+      );
     };
     for (let k = 0; k < 80 && em >= MIN_TEXT_EM && !fits(em); k++) em *= 0.96;
     if (em >= MIN_TEXT_EM && fits(em)) textAt = { em, y };
